@@ -36,9 +36,17 @@ h2{font-size:21px;margin:8px 0 6px;font-weight:400}
 .path span{flex:1;text-align:center;font-size:12px;padding:3px 0;border-radius:4px;background:#120f22;border:2px solid var(--line);color:var(--dim)}
 .path .done{background:#3b2f58;color:var(--ink)}
 .path .now{border-color:var(--gold);color:var(--gold)}
+@keyframes tiltA{0%{transform:none}25%{transform:translate(-8px,14px) rotate(-3deg)}85%{transform:translate(-8px,14px) rotate(-3deg)}100%{transform:none}}
+#stage.tilt{animation:tiltA 1.5s ease-in-out}
+.mlay{position:absolute;inset:0;z-index:15;pointer-events:none;background:linear-gradient(200deg,#ff60304d,transparent 60%)}
+@keyframes metA{0%{transform:translate(160px,-200px) rotate(0)}100%{transform:translate(-120px,240px) rotate(-200deg)}}
+.met{position:absolute;top:0;animation:metA .7s ease-in forwards;filter:drop-shadow(0 0 4px #ff8040)}
+.ebox,.pbox{z-index:6}#stage.bigE{height:300px !important}#stage.bigE #en{bottom:14px}#mins{position:absolute;left:30%;bottom:14px;display:flex;gap:4px;align-items:flex-end;z-index:5}.mn{display:flex;flex-direction:column;align-items:center;padding:2px;border-radius:6px;border:2px solid transparent}.mn.tg{border-color:#ffd040;background:#ffd04022}#en.tg{outline:2px solid #ffd040;border-radius:6px}.mhp{position:relative;width:44px;height:8px;background:#000;border:1px solid #000}.mhp i{position:absolute;left:0;top:0;bottom:0;background:#e03050}.mhp b{position:absolute;inset:-3px 0 0;font-size:8px;color:#fff;font-weight:400;text-align:center}.mint{font-size:9px;color:#ffd040;white-space:nowrap}
 #stage{position:relative;height:238px;border:3px solid #000;border-radius:8px;overflow:hidden;
  background:repeating-linear-gradient(0deg,#3d6a2c 0 10px,#33592a 10px 20px) bottom/100% 30% no-repeat,radial-gradient(circle at 84% 16%,#ffe9a0 0 12px,transparent 13px),linear-gradient(#2a2252,#6a3c6c 66%,#b0605a 70%)}
 #stage.a2{background:repeating-linear-gradient(90deg,#2a4a5a 0 3px,transparent 3px 40px),repeating-linear-gradient(0deg,#2e5a3a 0 10px,#264d32 10px 20px) bottom/100% 30% no-repeat,linear-gradient(#0e1a30,#1e3a50 66%,#3a6070 70%)}
+#stage.grpE #en{display:flex;gap:4px;align-items:flex-end}
+#stage.a4{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 240' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23080414'/><stop offset='.7' stop-color='%232a1040'/><stop offset='1' stop-color='%23502048'/></linearGradient></defs><rect width='320' height='240' fill='url(%23g)'/><circle cx='262' cy='42' r='20' fill='%23f0e0ff'/><circle cx='270' cy='37' r='18' fill='%23080414' opacity='.35'/><path fill='%23120a1c' d='M90 170V80h10V66h8V54h8v12h8v14h10V40l14-22 14 22v40h10V66h8V54h8v12h8v14h10v90zM20 170v-46h8v-10h8v10h8v46zM270 170v-56h8v-10h8v10h8v56z'/><g fill='%23ffd060'><rect x='142' y='60' width='6' height='9'/><rect x='108' y='96' width='5' height='8'/><rect x='178' y='96' width='5' height='8'/><rect x='130' y='112' width='5' height='8'/><rect x='156' y='112' width='5' height='8'/></g><rect y='170' width='320' height='70' fill='%231c1424'/><g fill='%23261c30'><rect y='180' width='320' height='3'/><rect y='196' width='320' height='3'/><rect y='214' width='320' height='3'/></g></svg>") center/100% 100% no-repeat}
 #stage.a3{background:repeating-linear-gradient(0deg,#4a2a3a 0 10px,#3c2230 10px 20px) bottom/100% 30% no-repeat,radial-gradient(circle at 84% 16%,#ff8080 0 12px,transparent 13px),linear-gradient(#140c22,#4a1838 66%,#80303a 70%)}
 .ent{position:absolute;transition:transform .12s}
 #pl{left:7%;bottom:8px}
@@ -104,7 +112,14 @@ h2{font-size:21px;margin:8px 0 6px;font-weight:400}
 .legend div{background:var(--panel);border:2px solid var(--line);border-radius:6px;padding:6px}
 .mini{display:flex;flex-wrap:wrap;gap:4px;font-size:13px}
 .mini span{background:#120f22;border:1px solid var(--line);border-radius:4px;padding:1px 6px}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);max-width:90vw;background:#000d;border:2px solid var(--gold);border-radius:8px;padding:8px 12px;font-size:14px;z-index:30;display:none}
+#potbar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(520px,100vw);display:none;justify-content:center;gap:10px;padding:6px 0 calc(6px + env(safe-area-inset-bottom));background:#0d0b16ee;border-top:2px solid #3a3450;z-index:25}
+#potbar.on{display:flex}body.nopot #potbar{display:none}body.nopot #potpop{display:none!important}
+.pslot{width:48px;height:48px;border:2px solid #5a5478;border-radius:8px;background:#1c1830;display:flex;align-items:center;justify-content:center;padding:0}
+.pslot.em{opacity:.45}.pslot img{display:block}
+#potpop{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);width:min(320px,90vw);background:#1c1830;border:2px solid var(--gold);border-radius:10px;padding:12px;z-index:31;display:none;text-align:center}
+#potpop .row{display:flex;gap:8px;margin-top:10px}#potpop .row button{flex:1}
+body.potb #app{padding-bottom:84px}
+#toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);max-width:90vw;background:#000d;border:2px solid var(--gold);border-radius:8px;padding:8px 12px;font-size:14px;z-index:30;display:none}
 #modal{position:fixed;inset:0;background:#000c;z-index:20;display:none;overflow:auto;padding:20px 12px}
 #modal.on{display:block}
 #modal .box{max-width:480px;margin:0 auto;background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:14px}
@@ -124,12 +139,17 @@ h2{font-size:21px;margin:8px 0 6px;font-weight:400}
 <body>
 <div id="app"><div id="hud"></div><div id="main"></div></div>
 <div id="modal"></div>
-<div id="toast"></div>
+<div id="toast"></div><div id="potbar"></div><div id="potpop"></div>
 <script>
 window.CARDS = {
 
 punch:   {n:'みみミサイル',      c:1, t:'a', r:'s', dmg:6,                 d:'{D}ダメージ'},
 guard:   {n:'うさガード',        c:1, t:'s', r:'s', blk:5,                 d:'ブロック{B}'},
+swing:   {n:'みみスイング',      c:1, t:'a', r:'s', dmg:4, aoe:1,          d:'すべての敵に{D}ダメージ'},
+fluff:   {n:'ふわふわガード',    c:2, t:'s', r:'s', blk:8, weak:2,         d:'ブロック{B}<br>敵にふにゃ{W}'},
+munch:   {n:'にんじんもぐもぐ',  c:2, t:'s', r:'s', heal:4,                d:'HP{HL}回復'},
+brace:   {n:'ふんばり',          c:1, t:'s', r:'s', tstr:3,                d:'このターン筋力+{TS}'},
+gaman:   {n:'がまんの心',        c:2, t:'p', r:'s', pw:'gaman', v:10,      d:'毎ターン 敵のターンに受けたダメージの{PV}%を次のターン開始時にブロックとして得る'},
 slap:    {n:'耳ビンタ',          c:2, t:'a', r:'s', dmg:9, vul:2,          d:'{D}ダメージ<br>弱体{V}'},
 
 chop:    {n:'ちょこっとパンチ',  c:0, t:'a', r:'c', dmg:6,                 d:'{D}ダメージ'},
@@ -194,6 +214,19 @@ punish:  {n:'隙あり！',          c:2, t:'p', r:'r', pw:'punish', v:7,      d
  owl:     {n:'夜ふかし',          c:1, t:'p', r:'r', pw:'owl', v:1,         d:'ターン開始時<br>HPを{PV}失い{PV}枚引く'},
  clone:   {n:'分身パンチ',        c:0, t:'a', r:'c', dmg:6, fx:'copyDisc',  d:'{D}ダメージ<br>このカードの複製を捨て札に加える'},
  slam:    {n:'うさシールド突進',  c:1, t:'a', r:'c', dmg:1, dynKind:'blk',  d:'ブロックの値だけダメージ<br>（今{D}）'},
+fire:    {n:'うさぎ花火',        c:1, t:'a', r:'r', dmg:2, hits:4, aoe:1,  d:'すべての敵に{D}ダメージ×{H}'},
+spin:    {n:'捨て身スピン',      c:1, t:'a', r:'c', dmg:10, aoe:1, selfDmg:2, d:'すべての敵に{D}ダメージ<br>HPを{SD}失う'},
+scatter: {n:'毒にんじんばらまき',c:2, t:'s', r:'u', fx:'rndPoi', rp:3, rn:4, d:'ランダムな敵に毒{RP}を{RN}回'},
+pdrop:   {n:'猛毒のしずく',      c:3, t:'s', r:'r', fx:'pdrop',            d:'敵に毒{MP}<br>（最大HPの10%）'},
+whim:    {n:'うさぎの気まぐれ',  c:3, t:'s', r:'u', fx:'top3',             d:'山札の上から3枚を<br>ランダムな順にタダで使う'},
+barrage: {n:'にんじん乱れ撃ち',  c:4, t:'a', r:'u', dmg:10, poi:2, rnd:1, rep:75, d:'ランダムな敵に{D}ダメージと毒{P}<br>75%の確率でもう一度使う（続く限り何回でも）'},
+mfact:   {n:'ミサイル工場',      c:3, t:'p', r:'r', pw:'missile', v:1,     d:'「ミサイル」とつくカードの<br>コスト-1 ダメージ+3'},
+pcirc:   {n:'毒のめぐり',        c:1, t:'p', r:'u', pw:'ptwice', v:1,      d:'ターン終了時<br>敵の毒をもう一度発動する'},
+rmeteor: {n:'ラビット流星群',    c:0, cx:1, t:'a', r:'u', dmg:8, aoe:1,   d:'エネルギーをすべて使い<br>使った数だけ すべての敵に{D}ダメージ'},
+vexpose: {n:'弱点ばらし',        c:1, t:'s', r:'c', vul:1, fx:'vdouble', ex:1, d:'敵に弱体{V}<br>敵の弱体を2倍<br>廃棄'},
+chase:   {n:'追い打ちキック',    c:1, t:'a', r:'c', dmg:6, dynKind:'vul', vper:4, d:'{D}ダメージ<br>（敵の弱体1につき+{VP}）'},
+mreload: {n:'ミサイル補充',      c:2, t:'a', r:'c', dmg:4, draw:2,         d:'{D}ダメージ<br>{DR}枚引く'},
+smsl:    {n:'秘密のミサイル',    c:3, t:'a', r:'u', dmg:16, dynKind:'msl', mper:3, d:'{D}ダメージ<br>（デッキの「ミサイル」カード1枚につき+{MPR}）'},
 ruin:    {n:'破滅の刻印',        c:1, t:'c', r:'x', ex:1, held:4,          d:'ターン終了時に手札にあると{HD}ダメージ<br>使うと廃棄'},
 bleed:   {n:'出血',              c:0, t:'c', r:'x', np:1,                  d:'使えない'},
 regret:  {n:'後悔',              c:0, t:'c', r:'x', np:1, left:5,          d:'使えない<br>あと{L}戦で消える'},
@@ -252,6 +285,9 @@ sStat:   {n:'王家の紋章',         i:'紋', st:1, v:1, v2:1, d:'攻撃+{v}�
 sGamble: {n:'王様の気まぐれ宝箱', i:'宝', st:1, v:2, v2:30, d:'ボス以外のランダムなアーティファクトを{v}つもらえる。ただし最大HP-{v2}'},
 sFlag:   {n:'王国騎士団の旗',     i:'旗', st:1, v:1, v2:10, d:'強敵との戦闘中 毎ターンエネルギー+{v}・ターン開始時に{v}枚多く引く。強敵に勝つとHP{v2}回復'},
 sGrow:   {n:'成長の王冠',         i:'育', st:1, v:3,    d:'マスを1つ進むたびに最大HP+{v}'},
+sReroll: {n:'王家のサイコロ',     i:'賽', st:1, v:1,    d:'カード報酬を{v}回リロールできる（上限{v}回）。レリックを得るたびに回数が1回復'},
+sStrike: {n:'王家の先制ラッパ',   i:'笛', st:1, v:10,   d:'戦闘開始時 敵の最大HPの{v}%のダメージを与える'},
+sPurge:  {n:'王家の断捨離令',     i:'断', st:1, v:3, v2:30, d:'受け取ったとき デッキのカードを{v}枚選んで削除する。ただし最大HP-{v2}'},
 sKey:    {n:'宝物庫の鍵',         i:'庫', st:1,         d:'1層のボスを倒したとき、ボスアーティファクトをもう1回3択で選べる'},
 
  fSel:    {n:'農家の種袋',         i:'種', f:1, v:20, v2:3, d:'入手時 カード{v}枚の中から{v2}枚を選んで獲得'},
@@ -279,6 +315,20 @@ glove:   {n:'連撃のグローブ',     i:'拳', b:1, v:1,     d:'2回以上攻
 </script>
 <script>
 {
+const POT={
+ fire:{n:'ほのおのポーション',d:'敵に25ダメージを与える',s:['....kkkk....','....knNk....','....kkkk....','....kcck....','....kcck....','...kcwcck...','..krrrrrrk..','.krrryrrrrk.','.krryyorrrk.','.krryoyorrk.','.kRryooyrRk.','..kRrrrrRk..','...kkkkkk...']},
+ guard:{n:'まもりのポーション',d:'ブロックを15得る',s:['....kkkk....','....knNk....','....kkkk....','...kcccck...','..kkkkkkkk..','..kwuuuuuk..','..kuccccuk..','..kucwwcuk..','..kuccccuk..','..kuuccuuk..','..kCuuuuCk..','..kCCCCCCk..','..kkkkkkkk..']},
+ poison:{n:'どくのポーション',d:'敵に毒10を与える',s:['.....kk.....','....kNNk....','....kkkk....','....kcck....','...kccwck...','..kllllllk..','.kllwwwwllk.','.kllkwwkllk.','.kllwwwwllk.','.klllwwlllk.','.kLlllllllk.','..kLLLLLLk..','...kkkkkk...']},
+ heal:{n:'いやしのポーション',d:'最大HPの20%を回復する',s:['....kkkk....','....knNk....','....kkkk....','....kcck....','..kkkcckkk..','.kmmmmmmmMk.','kmmwwmwwmmMk','kmmwwwwwmmMk','.kmmwwwmmMk.','..kmmwmmMk..','...kmMMk....','....kk......','............']},
+ idea:{n:'ひらめきのポーション',d:'ランダムなスキルを2枚手札に加える<br>そのカードはこの戦闘中コスト-1',s:['....kkkk....','....knNk....','....kkkk....','....kcck....','....kcck....','...kcyyck...','...kyywyk...','..kyywwwyk..','..kwwwwwwk..','.kyyywwyyyk.','.kyywyywyyk.','kYyyyyyyyyYk','kkkkkkkkkkkk']},
+ blade:{n:'つるぎのポーション',d:'ランダムなアタックを2枚手札に加える<br>そのカードはこの戦闘中コスト-1',s:['....kkkk....','....knNk....','....kkkk....','....kcck....','...kcggck...','...kgwjgk...','...kgwjgk...','..kjgwjgjk..','..kjgwjgjk..','..kjjwwjjk..','..kGjjjjGk..','...kGGGGk...','....kkkk....']},
+ draw3:{n:'ひきよせのポーション',d:'カードを3枚引く',s:['....kkkk....','....knNk....','....kkkk....','....kcck....','..kkkcckkk..','.koooooooOk.','koowwwwoooOk','koowkkwwwoOk','koowwwwkwoOk','kooowwwwwoOk','.kOooooooOk.','..kOOOOOOk..','...kkkkkk...']},
+ insight:{n:'さきよみのポーション',d:'次のターンから3ターンの間、ターン開始時にカードを2枚引き、手札を1枚選んで廃棄する',s:['.....kk.....','....kNNk....','....kkkk....','....kcck....','...kcccck...','.kkppppppkk.','kpppwwwwpppk','kppwwPPwwppk','kppwwPPwwppk','kpppwwwwpppk','.kPppppppPk.','..kkkkkkkk..','............']},
+ phoenix:{n:'ふっかつのポーション',d:'使えない。HPが0になったとき自動で使われ、HP30で復活する',auto:1,s:['....kkkk....','....kyYk....','....kkkk....','....kcck....','...kcwcck...','..korrrrok..','.korryyrrok.','.koryywyrok.','.korryyrrok.','.korrrryrok.','..kOrrrrOk..','...kOOOOk...','....kkkk....']},
+ echo2:{n:'こだまのポーション',d:'次に使うカードを2回発動する',s:['....kkkk....','....knNk....','....kkkk....','....kcck....','....kcck....','...kucuck...','..kuuuuuuk..','.kuwwuuwwuk.','.kuwuuuwuuk.','.kuwwuuwwuk.','.kCuuuuuuCk.','..kCCCCCCk..','...kkkkkk...']},
+ iron:{n:'てっぺきのポーション',d:'このターン（次の敵の行動まで）受けるダメージ-5',s:['............','...kkkkkk...','...knNNnk...','...kkkkkk...','..kkcccckk..','.kjjjjjjjjk.','.kjGGGGGGjk.','.kjGjjjjGjk.','.kjGjGGjGjk.','.kjGjjjjGjk.','.kjGGGGGGjk.','.kjjjjjjjjk.','.kkkkkkkkkk.']},
+ energy:{n:'げんきのポーション',d:'エネルギー+2、カードを2枚引く',s:['....kkkk....','....knNk....','....kkkk....','....kcck....','...kcccck...','..kvvvvvvk..','..kvvvyvvk..','..kvvyyvvk..','..kvyyyyvk..','..kvvyyvvk..','..kVvyvvVk..','..kVVVVVVk..','..kkkkkkkk..']},
+ awaken:{n:'かくせいのポーション',d:'ランダムなパワーを2枚手札に加える<br>そのカードは保留（ターン終了時に捨てられない）',s:['....kkkk....','....kyYk....','....kkkk....','....kcck....','..kkcccckk..','.kmmmmmmmMk.','kmmyymmyymMk','kmmyyyyyymMk','kmmmyyyymmMk','kmmmmmmmmmMk','.kMmmmmmmMk.','..kMMMMMMk..','...kkkkkk...']}};
 const PAL={k:'#1a1a22',w:'#ffffff',g:'#c4c4d0',G:'#86869a',r:'#e03050',R:'#8e1f42',s:'#ffe2d4',b:'#f4a0a8',e:'#b08aae',o:'#f07850',O:'#b8482a',y:'#ffd040',Y:'#d0a020',l:'#8ad860',L:'#3a9a3a',D:'#1f5a2a',p:'#9a5ad0',P:'#5a2a80',n:'#c89060',N:'#8a5a30',c:'#c8e4ff',C:'#5a7a9a',t:'#f4ecd4',j:'#a4a4b2',u:'#4a8ae0',m:'#f08ab0',M:'#b04a7a',v:'#c8e070',V:'#8aa030'};
 const SPR={
 hero:["....rr....rr....","....rR....Rr....","....rr....rr....","....Rr....rR....","....rg....gr....","....gg....gg....","....gg....gg....","....gG....Gg....","...wgg....ggw...","....gggggggg....","...gggggggggg...","..grrgggggggGg..","..ggssssssssgg..","..gsseesseessg..","..gssssssssssg..","..gsbssksssbsg..",".gg.jwwwwwwj.gg.",".ggjjwwwwwwjjgg.",".grjjwoooowjjrg.","rrrjjwoooowjjrrr","rr.sjwwwwwwjs.rr","r...wwwwwwww..ur","....wwwwwwww..u.","....wwwwwwww....",".....ww..ww.....","....kkk..kkk....","....kwk..kwk...."],
@@ -363,12 +413,12 @@ SPR.farmer=SPR.hero.map((r,y)=>y==7?'....gGYYYYGg....':y==8?'..Y'+'y'.repeat(10)
 SPR.inn=SPR.hero.map((r,y)=>y==8?'...wrrrrrrrrw...':y==9?'....rRrrrrRr....':y>=17?r.replace(/w/g,'t').replace(/j/g,'N'):r);
 SPR.daikon2=SPR.daikon.map(r=>r.replace(/t/g,'g').replace(/R/g,'P').replace(/y/g,'r'));
 SPR.king=SPR.hero.map((r,y)=>y==6?'....ggy..ygg....':y==7?'....gGyyyyGg....':y==8?'...wggyryyggw...':y>=16?r.replace(/j/g,'R').replace(/w/g,'p').replace(/o/g,'y').replace(/u/g,'y'):r);
-const cache={};
+const cache={};SPR.shiro=['kkkkkkkkkkkkkkkk',...Array(14).fill('kwwwwwwwwwwwwwwk'),'kkkkkkkkkkkkkkkk'];SPR.kuro=['jjjjjjjjjjjjjjjj',...Array(14).fill('jkkkkkkkkkkkkkkj'),'jjjjjjjjjjjjjjjj'];cache.baruman={u:'data:image/png;base64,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',w:96,h:103};for(const k in POT)SPR['pot_'+k]=POT[k].s;
 function img(id,sc){if(!cache[id]){const rows=SPR[id],w=Math.max(...rows.map(r=>r.length));const cv=document.createElement('canvas');cv.width=w;cv.height=rows.length;const x=cv.getContext('2d');rows.forEach((r,y)=>[...r].forEach((ch,i)=>{if(PAL[ch]){x.fillStyle=PAL[ch];x.fillRect(i,y,1,1)}}));cache[id]={u:cv.toDataURL(),w,h:rows.length}}const c=cache[id];return `<img class="px" src="${c.u}" width="${c.w*sc}" height="${c.h*sc}" alt="">`}
 
 const CD=window.CARDS,RL=window.RELICS;
 const TY={a:'アタック',s:'スキル',p:'パワー',c:'呪い・状態異常'};
-const GL={'弱体':'受けるダメージ+50%','ふにゃ':'与えるダメージ-25%','めまい':'攻撃の命中率ダウン（自分がかかると-40%、敵にかけると-20%）','阻害':'回復量-50%','赤ちゃん':'ポイントで上げた攻撃・防御が0になる','束縛':'1ターンにカードを3枚までしか使えない','破滅':'ターン終了時、使ったカード1枚が廃棄され、山札に「破滅の刻印」が混ざる','毒':'ターン開始時に毒の数だけダメージ、その後1減る','ブロック':'次の自分のターンまでダメージを防ぐ','筋力':'アタックのダメージがその分増える','廃棄':'使うとこの戦闘中はもう出てこない','パワー':'使うと戦闘が終わるまで効果が続く','エネルギー':'カードを使うためのコスト。毎ターン4に戻る','状態異常抵抗':'敵の状態異常を確率で防ぐ','アーマー':'ターン終了時にアーマーの値だけブロックを得て、その後1減る','アーティファクト':'敵からの妨害（状態異常・状態異常カード）を1回防ぐごとに1減る','出血':'敵が混ぜてくる使えないカード','保留':'ターン終了時に捨てられず手札に残る','筋力低下':'筋力がその値だけ下がる（ターンで減らない）','防御低下':'防御がその値だけ下がる（ターンで減らない）','眠り':'眠りの間は行動できない。ターン終了時と攻撃を受けたときに1減る','活力':'次に使うアタックの全ヒットに追加ダメージ','再生':'ターン終了時にその値だけHP回復し、1減る','スタン':'次の自分のターンはカードを使えない'};
+const GL={'さきよみ':'ターン開始時にカードを2枚引き、手札を1枚選んで廃棄する（数字は残りターン）','ドロー枚数低下':'ターン開始時に引く枚数がその値だけ減る（右の数字は残りターン）','何やってんの':'カードを使うたび、ランダムな手札1枚が捨て札に行き、25%の確率でカードを1枚引く（戦闘中ずっと）','がまんの心':'敵のターンに受けたダメージの一定%を次のターン開始時にブロックとして得る','ミサイル工場':'「ミサイル」とつくカードのコスト-1・ダメージ+3（重ねると増える）','毒のめぐり':'ターン終了時に敵の毒がもう一度発動する','一時筋力':'このターンだけの筋力。ターン終了時に消える','弱体':'受けるダメージ+50%','ふにゃ':'与えるダメージ-25%','めまい':'攻撃の命中率ダウン（自分がかかると-40%、敵にかけると-20%）','阻害':'回復量-50%','赤ちゃん':'ポイントで上げた攻撃・防御が0になる','束縛':'1ターンにカードを3枚までしか使えない','破滅':'ターン終了時、使ったカード1枚が廃棄され、山札に「破滅の刻印」が混ざる','毒':'ターン開始時に毒の数だけダメージ、その後1減る','ブロック':'次の自分のターンまでダメージを防ぐ','筋力':'アタックのダメージがその分増える','廃棄':'使うとこの戦闘中はもう出てこない','パワー':'使うと戦闘が終わるまで効果が続く','エネルギー':'カードを使うためのコスト。毎ターン4に戻る','状態異常抵抗':'敵の状態異常を確率で防ぐ','アーマー':'ターン終了時にアーマーの値だけブロックを得て、その後1減る','アーティファクト':'敵からの妨害（状態異常・状態異常カード）を1回防ぐごとに1減る','出血':'敵が混ぜてくる使えないカード','保留':'ターン終了時に捨てられず手札に残る','筋力低下':'筋力がその値だけ下がる（ターンで減らない）','防御低下':'防御がその値だけ下がる（ターンで減らない）','眠り':'眠りの間は行動できない。ターン終了時と攻撃を受けたときに1減る','活力':'次に使うアタックの全ヒットに追加ダメージ','再生':'ターン終了時にその値だけHP回復し、1減る','スタン':'次の自分のターンはカードを使えない'};
 const ENCH={cost:'コスト-1',draw:'使用時1枚引く',dmg:'ダメージ1.2倍',keep:'保留',dr:'使うたび戦闘中の被ダメ-1'};
 
 const START_R=Object.keys(RL).filter(k=>RL[k].st),NORMAL_R=Object.keys(RL).filter(k=>!RL[k].b&&!RL[k].st&&!RL[k].f&&!RL[k].inn),FARM_R=Object.keys(RL).filter(k=>RL[k].f),INN_R=Object.keys(RL).filter(k=>RL[k].inn),BOSS_R=Object.keys(RL).filter(k=>RL[k].b);
@@ -391,11 +441,11 @@ const EN={
  kiwi:{n:'キウイローラー',s:'kiwi',hp:80,atk:1,mv:[{n:'ローリング',a:10},{n:'毛玉ガード',b:10},{n:'酸っぱい汁',v:1,x:1}]},
  lemon:{n:'レモンスナイパー',s:'lemon',hp:60,atk:1,drStack:1,ps:'ダメージを受けるたび、それ以降に受けるダメージ-1（戦闘中ずっと）',mv:[{n:'すっぱい狙撃',a:14},{n:'レモン汁',v:1,z:1,dc:1},{n:'リロード',s:5}]},
  zakuro:{n:'ザクロ爆弾兵',s:'zakuro',hp:120,atk:1,deathBomb:30,ps:'倒されると爆発して30ダメージ（ブロックで防げる）',mv:[{n:'ザクロ爆弾',a:13},{n:'種散弾',a:2,h:5},{n:'導火線',s:3}]},
- avocado:{n:'アボカド怪僧',s:'avocado',hp:200,atk:1,endBlk:15,ps:'敵ターンの終わりにブロック+15',mv:[{n:'種の念仏',z:2,x:2},{n:'皮の守り',b:12,hl:8},{n:'ぬるぬる掌底',a:8}]},
+ avocado:{n:'アボカド怪僧',s:'avocado',hp:230,atk:1,endBlk:15,t5Hit:1,ps:'敵ターンの終わりにブロック+15。5ターン目の終わりに、この敵の残りHP分のダメージを与える',mv:[{n:'種の念仏',z:2,w:2},{n:'皮の守り',b:30,hl:15},{n:'ぬるぬる掌底',a:20}]},
  goya:{n:'ゴーヤ狂戦士',s:'goya',hp:140,atk:1,halfStr:3,ps:'HPが半分以下になると筋力+3（1回）',mv:[{n:'苦い連撃',a:5,h:3},{n:'狂化',s:3},{n:'トゲ体当たり',a:14,v:1,bl:1}]},
  ninniku:{n:'ニンニク呪術師',s:'ninniku',hp:130,atk:1,startArt:2,ps:'戦闘開始時にアーティファクト2',mv:[{n:'匂いの霧',w:2,p:4},{n:'赤ちゃん返りの術',bb:2},{n:'呪いの一撃',a:9,x:1}]},
- renkon:{n:'レンコン重砲',s:'renkon',hp:150,atk:1,armorPerTurn:3,ps:'毎ターン アーマー+3',mv:[{n:'穴あき砲',a:14},{n:'装甲',b:14},{n:'のぞき穴',v:2}]},
- momo:{n:'モモ聖騎士',s:'momo',hp:160,atk:1,healStr:1,ps:'HPを回復するたび筋力+1',mv:[{n:'聖なる桃剣',a:9},{n:'癒しの香り',b:6,hl:12},{n:'ももカウンター',b:10,s:2}]},
+ renkon:{n:'レンコン重砲',s:'renkon',hp:150,atk:1,armorPerTurn:3,ps:'毎ターン アーマー+3',mv:[{n:'穴あき砲',a:20},{n:'装甲',b:30},{n:'のぞき穴',v:2,dd:2},{n:'れんこん連射',a:2,rep85:1}]},
+ momo:{n:'モモ聖騎士',s:'momo',hp:160,atk:1,healStr:1,triple:1,ps:'HPを回復するたび筋力+1。あなたのHPがこの敵のHP以上なら、与えるダメージ3倍',mv:[{n:'聖なる桃剣',a:6,h:3},{n:'癒しの香り',b:25,hl:20},{n:'ももカウンター',b:25,s:2}]},
  mango:{n:'マンゴー拳闘士',s:'mango',hp:150,atk:1,hitStr:1,ps:'攻撃を受けるたび筋力+1',mv:[{n:'南国ラッシュ',a:3,h:5},{n:'完熟アッパー',a:12,z:1},{n:'気合',b:5,s:2}]},
 };
 const EL={
@@ -405,23 +455,29 @@ const EL={
  pump:{n:'カボチャナイトメア',s:'pump',hp:180,atk:1,skillDmg:2,ps:'あなたがスキルカードを使うたび、次の敵ターンに受けるダメージ+2',mv:[{n:'カボチャ爆炎',a:15},{n:'悪夢',v:2,w:2},{n:'ランタン乱舞',a:4,h:4},{n:'闇吸収',a:10,hl:10}]},
  witch:{n:'キャベツの魔女',s:'witch',hp:250,atk:1,artPerTurn:1,vulnDeb:1,ps:'毎ターン、アーティファクト+1。状態異常がかかっている間は受けるダメージ+50%',mv:[{n:'葉っぱ嵐',a:4,h:5},{n:'魔女の呪い',v:2,x:2},{n:'保護の葉',b:15,hl:6},{n:'魔力集中',s:2}]},
  pine:{n:'パイナップル重騎士',s:'pine',hp:170,atk:1,armorPerTurn:3,armorAt:10,ps:'毎ターン、アーマー+3。アーマーが初めて10以上になったとき筋力+2',mv:[{n:'トゲの突進',a:14,v:1,bl:1},{n:'王冠の盾',b:20},{n:'あまずっぱい誘惑',bb:2,w:2},{n:'パイン乱舞',a:4,h:4}]},
- durian:{n:'ドリアン魔将',s:'durian',hp:300,atk:1,dizzyOnAtk:1,dizzyStr:1,dizzyPlay:1,ps:'攻撃を受けるたび（1ヒットごと）山札にめまいカード+1。めまいカードが廃棄されるたび筋力+1。この戦闘中、めまいカードは1コストで使え、使うと廃棄されず捨て札に行く',mv:[{n:'悪臭の嵐',w:2,z:1,dc:2},{n:'トゲの鉄槌',a:19},{n:'鎧の殻',b:45},{n:'千本トゲ',a:3,h:7}]},
- melon:{n:'マスクメロン卿',s:'melon',hp:380,atk:1,cardPen:2,ps:'あなたがカードを使うたび、そのターン中は筋力と防御が-2（ターン終了でリセット）',mv:[{n:'高級な一撃',a:40},{n:'網目の結界',b:40,arm:5},{n:'メロメロ',w:2,bb:2},{n:'貴族の宴',s:2,hl:30}]},
+ durian:{n:'ドリアン魔将',s:'durian',hp:300,atk:1,dizzyOnAtk:1,dizzyStr:1,dizzyPlay:1,ps:'攻撃を受けるたび（1ヒットごと）山札にめまいカード+1。めまいカードが廃棄されるたび筋力+1。この戦闘中、めまいカードは1コストで使え、使うと廃棄されず捨て札に行く',mv:[{n:'悪臭の嵐',w:2,z:1,dc:2},{n:'トゲの鉄槌',a:10,s:1},{n:'鎧の殻',b:45},{n:'千本トゲ',a:3,h:7}]},
+ melon:{n:'マスクメロン卿',s:'melon',hp:340,atk:1,cardPen:2,ps:'あなたがカードを使うたび、そのターン中は筋力と防御が-2（ターン終了でリセット）',mv:[{n:'高級な一撃',a:40},{n:'網目の結界',b:40,arm:5},{n:'メロメロ',w:2,bb:2},{n:'貴族の宴',s:2,hl:30}]},
  arti:{n:'アーティチョーク大司教',s:'arti',hp:450,atk:1,selfDeb:3,turn4:1,ps:'毎ターン開始時に自分に弱体3・ふにゃ3。4ターン目から与えるダメージ2倍・筋力+2',mv:[{n:'鱗の祈り',b:25,hl:20},{n:'破門',v:2,w:2},{n:'聖鱗弾',a:4,h:5},{n:'信仰の力',s:2}]},
 };
 const BS={
- hakusai:{n:'ハクサイ大帝',s:'hakusai',hp:250,atk:14,fixed:1,angerStr:2,powDz:1,ps:'パワーを使うたび、山札にめまいカードを1枚加える',mv:[{n:'白菜プレス',a:17/14},{n:'葉の鎧',b:15,s:1},{n:'千枚漬け',a:5/14,h:4,bl:1},{n:'大帝の威光',v:1,w:2},{n:'くらくら白菜嵐',dc:3}]},
- takenoko:{n:'タケノコ竜王',s:'takenoko',hp:330,atk:1,angerStr:2,leech:1,startArt:3,ps:'ダメージを与えるたび、あなたのHP+1・この敵のブロック+3。戦闘開始時にアーティファクト3',mv:[{n:'竜の爪',a:9,h:3},{n:'伸び盛り',b:24,s:1},{n:'竹槍の雨',a:5,h:5,bl:2},{n:'竜の咆哮',v:2,w:2,z:1},{n:'竜炎',a:28}]},
- daikon:{n:'魔王ダイコン',s:'daikon',hp:350,atk:1,last:1,next:'daikon2',endTurnHit:5,ps:'第一形態。あなたのターン終了時、最大HPの5%のダメージ。倒すと第二形態になる',mv:[{n:'大根おろし嵐',a:8,h:6},{n:'魔王の威圧',v:3,w:2,s:3},{n:'白き鉄槌',a:40},{n:'赤子返し',bb:2,x:2},{n:'根の再生',hl:40,b:30},{n:'魔王の一閃',a:24,h:2}]},
- daikon2:{n:'真・魔王ダイコン',s:'daikon2',hp:550,atk:1,last:1,steal:1,ps:'第二形態。あなたのターン終了時、山札の一番上のカードを奪って使う。パワーならあなたをスタン、アタックなら筋力+2、スキルなら受けるダメージ-2',mv:[{n:'魔王の大根剣',a:30},{n:'千切り乱舞',a:6,h:6},{n:'闇の根張り',b:40,s:2},{n:'魔王の睨み',v:2,w:2,bind:1},{n:'終わりの一刀',a:45}]},
- dokuringo:{n:'呪縛女王ドクリンゴ',s:'dokuringo',hp:700,atk:1,last:1,curseStart:1,powPoi:1,ps:'戦闘開始時、あなたに弱体99・ふにゃ99・阻害99・筋力-3・防御-3（消せない）。あなたがパワーを使うたび毒1',mv:[{n:'毒リンゴの雨',a:7,h:5,p:3},{n:'呪縛の鎖',v:2,bind:2},{n:'女王の一噛み',a:30,x:2},{n:'禁断の果実',s:2,hl:40},{n:'魔鏡の光',z:2,dc:2,s:1}]},
- dragon:{n:'破滅神ドラゴンフルーツ',s:'dragon',hp:800,atk:1,last:1,artPerTurn:3,ruinPer:4,ps:'毎ターン開始時にアーティファクト+3。あなたがカードを4枚使うたび山札に破滅の刻印を1枚加える',mv:[{n:'破滅の宣告',doom:3},{n:'竜鱗の炎',a:35},{n:'鱗の嵐',a:5,h:6},{n:'再誕の鱗',b:35,s:3}]},
+ hakusai:{n:'ハクサイ大帝',s:'hakusai',hp:225,atk:14,fixed:1,angerStr:2,powDz:1,ps:'パワーを使うたび、山札にめまいカードを1枚加える',mv:[{n:'白菜プレス',a:17/14},{n:'葉の鎧',b:15,s:1},{n:'千枚漬け',a:4/14,h:4,bl:1},{n:'大帝の威光',v:1,w:2},{n:'くらくら白菜嵐',dc:3}]},
+ takenoko:{n:'タケノコ竜王',s:'takenoko',hp:330,atk:1,angerStr:2,leech:1,startArt:3,ps:'ダメージを与えるたび、あなたのHP+1・この敵のブロック+3。戦闘開始時にアーティファクト3',mv:[{n:'竜の爪',a:7,h:3},{n:'伸び盛り',b:24,s:1},{n:'竹槍の雨',a:4,h:5,bl:2},{n:'竜の咆哮',v:2,w:2,z:1},{n:'竜炎',a:26}]},
+ daikon:{n:'魔王ダイコン',s:'daikon',hp:350,atk:1,last:1,next:'daikon2',endTurnHit:5,ps:'第一形態。あなたのターン終了時、最大HPの5%のダメージ。倒すと第二形態になる',mv:[{n:'大根おろし嵐',a:7,h:6},{n:'魔王の威圧',v:3,w:2,s:2},{n:'白き鉄槌',a:40,hl:20},{n:'赤子返し',bb:2,x:2,sd:1},{n:'根の再生',hl:40,b:30},{n:'魔王の一閃',a:24,h:2}]},
+ baruman:{n:'バルマンさん',s:'baruman',hp:1000,fuseOnce:1,atk:1,last:1,final:1,big:1,cap:250,rageHit:2,fixedSeq:1,angry:1,ps:'1ターンに250ダメージまでしか受けない。ダメージを受けるたび、次の攻撃のダメージ+2（連続攻撃は初段のみ）。行動は毎回決まった順番（2回行動なし）。メテオストライクのたびに雑魚・強敵が前に降ってくる。合成カードは1ターンに1回しか使えない',mv:[{n:'小突く',a:40,s:1},{n:'頭パンみたいにスカスカ！',z:3,w:3,drw:2},{n:'何やってんの！',chaos:1,hide:1},{n:'メテオストライク',a:2,h:20,meteor:1,hide:1},{n:'どつく',a:60,s:2},{n:'うまかっちゃんを食べる',hl:300},{n:'メテオストライク',a:2,h:20,meteor:1},{n:'頭パンみたいにスカスカ！',z:3,w:3,drw:2},{n:'腹パン',a:80,s:4},{n:'メテオストライク',a:2,h:20,meteor:1}]},
+shiro:{n:'白の番人（仮）',s:'shiro',hp:300,atk:1,dbl:.15,turnStr:1,guardAlly:1,ps:'自分のターン開始時 筋力+1。味方が倒されそうなとき、自分のHPが25%以上ならそのダメージを95%軽減して代わりに受ける',mv:[{n:'白の号令',allyStr:2,pStr:2},{n:'白の一撃',a:40},{n:'白の癒し斬り',a:30,allyHl:30},{n:'白の連撃',a:6,h:3,echoAlly:1}]},
+ kuro:{n:'黒の番人（仮）',s:'kuro',hp:300,atk:1,dbl:.15,turnDef:1,guardAlly:1,ps:'自分のターン開始時 防御+1。味方が倒されそうなとき、自分のHPが25%以上ならそのダメージを95%軽減して代わりに受ける',mv:[{n:'黒の号令',allyDef:2,pDef:2},{n:'黒の大盾',allyB:40},{n:'黒の盾撃',a:15,allyB:25},{n:'黒の連撃',a:6,h:3,echoAlly:1}]},
+ daikon2:{n:'真・魔王ダイコン',s:'daikon2',hp:550,atk:1,last:1,steal:1,ps:'第二形態。あなたのターン終了時、山札の一番上のカードを奪って使う。パワーならあなたに出血カード+2、アタックなら筋力+2、スキルなら受けるダメージ-2',mv:[{n:'魔王の大根剣',a:30},{n:'千切り乱舞',a:6,h:6},{n:'闇の根張り',b:40,s:2},{n:'魔王の睨み',v:2,w:2,bind:2},{n:'終わりの一刀',a:45}]},
+ dokuringo:{n:'呪縛女王ドクリンゴ',s:'dokuringo',hp:650,atk:1,last:1,curseStart:1,powPoi:1,ps:'戦闘開始時、あなたに弱体99・ふにゃ99・阻害99・筋力-3・防御-3（消せない）。あなたがパワーを使うたび毒1',mv:[{n:'毒リンゴの雨',a:4,h:5,p:3},{n:'呪縛の鎖',v:2,bind:2},{n:'女王の一噛み',a:20,x:2},{n:'禁断の果実',s:2,hl:40},{n:'魔鏡の光',z:2,dc:2,s:1}]},
+ dragon:{n:'破滅神ドラゴンフルーツ',s:'dragon',hp:800,atk:1,last:1,artPerTurn:3,ruinPer:4,ps:'毎ターン開始時にアーティファクト+3。あなたがカードを4枚使うたび山札に破滅の刻印を1枚加える',mv:[{n:'破滅の宣告',doom:4},{n:'竜鱗の炎',a:30},{n:'鱗の嵐',a:5,h:5},{n:'再誕の鱗',b:35,s:3},{n:'刻印の共鳴',a:5,ruinHit:1}]},
 };
 const LASTB=['daikon','dokuringo','dragon'];
 const ACTS=[{n:'はじまりの畑',cls:'',nm:['koma','chili','carrot','onion','piman','ichigo','sakuranbo','mikan'],el:['broc','pota','suika']},
  {n:'夜の温室',cls:'a2',nm:['nasu','corn','kabu','gobou','banana','budou','kiwi','lemon'],el:['pump','witch','pine']},
  {n:'魔王の大農園',cls:'a3',nm:['zakuro','avocado','goya','ninniku','renkon','momo','mango'],el:['durian','melon','arti']}];
-const bossOf=()=>P.act==1?'hakusai':P.act==2?'takenoko':P.last;
+const ACT4={n:'魔王の城',cls:'a4',nm:[...ACTS[0].nm,...ACTS[1].nm],el:['shiro','kuro']};
+EL.shiro=BS.shiro;EL.kuro=BS.kuro;delete BS.shiro;delete BS.kuro;
+const AC=()=>P.act==4?ACT4:ACTS[P.act-1];
+const bossOf=()=>P.act==1?'hakusai':P.act==2?'takenoko':P.act==4?'baruman':P.last;
 const KIND={battle:{n:'敵',i:'戦',d:'野菜・フルーツ怪人とバトル。勝つとゴールド・ポイント2・カード報酬'},elite:{n:'強敵',i:'強',d:'その層だけの強い怪人。勝つとレリック＋ポイント3＋カード報酬'},event:{n:'？',i:'？',d:'何かが起こる。選択肢で対応しよう'},rest:{n:'休憩',i:'休',d:'HP回復・カード合成・鍛錬から1つ'},shop:{n:'商人',i:'商',d:'カード・レリック・回復・カード削除を買える'},boss:{n:'ボス',i:'王',d:'層のボス。1・2層はボスレリック、3層はラスボス'}};
 const ST=[['maxHp','最大HP',15,2,'',999],['atk','攻撃',1,3,'',999],['def','防御',1,3,'',999],['eva','回避率',3,2,'%',50],['crit','会心率',5,2,'%',100,'会心ダメージも+5%'],['res','状態異常抵抗',4,1,'%',75]];
 const PST={vul:'弱体',weak:'ふにゃ',dz:'めまい',x:'阻害',baby:'赤ちゃん',bind:'束縛',doom:'破滅',poi:'毒'};
@@ -429,6 +485,7 @@ const EMAP={v:'vul',w:'weak',z:'dz',x:'x',bb:'baby',bind:'bind',doom:'doom',p:'p
 
 const $=s=>document.querySelector(s);
 const main=$('#main'),hudEl=$('#hud'),modal=$('#modal');
+new MutationObserver(()=>{if(!main.querySelector('.pts'))document.body.classList.remove('nopot')}).observe(main,{childList:true});
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const shuffle=arr=>{const a=[...arr];for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
 const pickN=(arr,n)=>shuffle(arr).slice(0,n);
@@ -452,35 +509,37 @@ hudEl.addEventListener('click',ev=>{const r=ev.target.closest('[data-r]');if(r){
 modal.addEventListener('click',ev=>{const t=ev.target.closest('[data-tab]');if(t){showDex(t.dataset.tab);return}
  const d=ev.target.closest('[data-det]');if(d){showDetail(d.dataset.det,1);return}
  if(ev.target.closest('[data-keep]')&&!ev.target.closest('[data-close]'))return;modal.className='';modal.innerHTML=''});
-function mvText(m,atk){const p=[];if(m.sd)p.push(`筋力低下${m.sd}`);if(m.dd)p.push(`防御低下${m.dd}`);if(m.stunCh)p.push(`${m.stunCh}%でスタン`);if(m.stunX)p.push(`スタン中なら${m.stunX}倍`);if(m.rg)p.push(`再生${m.rg}`);if(m.bomb)p.push(`${m.fuse}ターン後に${Math.floor(atk*m.bomb+1e-9)}ダメージ`);if(m.a)p.push(`${Math.floor(atk*m.a+1e-9)}ダメージ${m.h>1?'×'+m.h:''}`);if(m.b)p.push(`ブロック${m.b}`);if(m.s)p.push(`筋力+${m.s}`);if(m.hl)p.push(`回復${m.hl}`);for(const k in EMAP)if(m[k])p.push(`${PST[EMAP[k]]}${m[k]}`);if(m.bl)p.push(`出血カード${m.bl}`);if(m.dc)p.push(`めまいカード${m.dc}`);return p.join('・')}
+function mvText(m,atk){const p=[];if(m.ruinHit)p.push('破滅の刻印を山札に1枚加え、刻印の数だけ5ダメージ');if(m.rep85)p.push('85%の確率でもう一度（続く限り）');if(m.allyStr)p.push(`味方全員 筋力+${m.allyStr}`);if(m.pStr)p.push(`相手の筋力-${m.pStr}`);if(m.allyDef)p.push(`味方全員 防御+${m.allyDef}`);if(m.pDef)p.push(`相手の防御-${m.pDef}`);if(m.allyB)p.push(`味方全員にブロック${m.allyB}`);if(m.allyHl)p.push(`味方全員 HP${m.allyHl}回復`);if(m.echoAlly)p.push('ほかの味方も同じ技で続く（味方がいなければ自分）');if(m.sd)p.push(`筋力低下${m.sd}`);if(m.dd)p.push(`防御低下${m.dd}`);if(m.stunCh)p.push(`${m.stunCh}%でスタン`);if(m.stunX)p.push(`スタン中なら${m.stunX}倍`);if(m.rg)p.push(`再生${m.rg}`);if(m.bomb)p.push(`${m.fuse}ターン後に${Math.floor(atk*m.bomb+1e-9)}ダメージ`);if(m.a)p.push(`${Math.floor(atk*m.a+1e-9)}ダメージ${m.h>1?'×'+m.h:''}`);if(m.b)p.push(`ブロック${m.b}`);if(m.s)p.push(`筋力+${m.s}`);if(m.hl)p.push(`回復${m.hl}`);for(const k in EMAP)if(m[k])p.push(`${PST[EMAP[k]]}${m[k]}`);if(m.bl)p.push(`出血カード${m.bl}`);if(m.dc)p.push(`めまいカード${m.dc}`);return p.join('・')}
 function showDex(tab){
  const tabs={card:'カード',relic:'レリック',st:'状態異常',enemy:'敵'};let body='';
  if(tab=='card'){const RR={s:'スターター',c:'コモン',u:'アンコモン',r:'レア',x:'呪い・状態異常カード（敵が混ぜてくる）'};body='<p class="sub">カードをタップで詳細</p>'+Object.keys(RR).map(r=>`<h2>${RR[r]}</h2><div class="deckg">${Object.keys(CD).filter(k=>CD[k].r==r).map(id=>cardHTML(id,`data-det="${id}"`)).join('')}</div>`).join('')}
  if(tab=='relic')body=[['スターターレリック（王様からもらう）',START_R],['農家のレリック（1層ボスのあと）',FARM_R],['宿屋のレリック（2層ボスのあと）',INN_R],['通常レリック（強敵・商人・イベント）',NORMAL_R],['ボスレリック（1層・2層ボス）',BOSS_R]].map(([t,l])=>`<h2>${t}</h2>`+l.map(r=>`<div class="row"><span class="dri ${RL[r].b?'bo':RL[r].st?'sr':''}">${RL[r].i}</span><span class="nm">${RL[r].n}<br><span class="sub">${rd(r)}</span></span></div>`).join('')).join('');
  if(tab=='st')body='<h2>状態異常・用語</h2>'+Object.keys(GL).map(k=>`<div class="gl"><b>${k}</b>：${GL[k]}</div>`).join('')+'<h2>合成エンチャント</h2><p class="sub">休憩ステージのカード合成でランダムに1つつく</p>'+Object.values(ENCH).map(v=>`<div class="gl"><b>★</b>${v}</div>`).join('');
  if(tab=='enemy'){const row=(x,tag)=>`<div class="row" style="align-items:flex-start"><span style="flex:none;width:40px">${img(x.s,2)}</span><span class="nm">${x.n}${tag?` <span class="tag">${tag}</span>`:''}<br><span class="sub">HP${x.hp}</span>${x.mv.map(m=>`<div class="mvl">${m.n}：${mvText(m,x.atk)}</div>`).join('')}${x.ps?`<div class="mvl" style="color:var(--gold)">パッシブ：${x.ps}</div>`:''}</span></div>`;
-  body='<p class="sub">数値は各層の1ステージ目の値。ステージが1つ進むごとにHP+7%・攻撃+5%（層が変わるとリセット）。ボスの数値は固定。通常の敵と強敵は技をランダムに、ボスは上から順番に使う。</p>'+ACTS.map((a,i)=>`<h2>${i+1}層 ${a.n}</h2><p class="sub">2回行動率：通常${[10,20,30][i]}%・強敵${[25,33,50][i]}%・ボス${i<2?50:100}%</p>`+a.nm.map(k=>row(EN[k])).join('')+a.el.map(k=>row(EL[k],'強敵')).join('')+(i<2?[['hakusai','takenoko'][i]]:['daikon','daikon2','dokuringo','dragon']).map(k=>row(BS[k],i<2?'ボス':'ラスボス')).join('')).join('')}
+  body='<p class="sub">数値は各層の1ステージ目の値。ステージが1つ進むごとにHP+7%・攻撃+5%（層が変わるとリセット）。ボスの数値は固定。通常の敵と強敵は技をランダムに、ボスは上から順番に使う。</p>'+ACTS.map((a,i)=>`<h2>${i+1}層 ${a.n}</h2><p class="sub">2回行動率：通常${[10,20,30][i]}%・強敵${[25,33,50][i]}%・ボス${i<2?50:100}%</p>`+a.nm.map(k=>row(EN[k])).join('')+a.el.map(k=>row(EL[k],'強敵')).join('')+(i<2?[['hakusai','takenoko'][i]]:['daikon','daikon2','dokuringo','dragon']).map(k=>row(BS[k],'ボス')).join('')).join('')+`<h2>4層 魔王の城</h2><p class="sub">雑魚は1層・2層の敵から3体同時。強敵2体は同時に出て2回行動率15%</p>`+['shiro','kuro'].map(k=>row(EL[k],'強敵')).join('')+row(BS.baruman,'ラスボス')}
  modal.innerHTML=`<div class="box" data-keep><div class="tabs">${Object.keys(tabs).map(k=>`<button data-tab="${k}" class="${k==tab?'on':''}">${tabs[k]}</button>`).join('')}<button data-close style="margin-left:auto">閉じる</button></div>${body}<div class="gap"></div><button data-close style="width:100%">閉じる</button></div>`;
  modal.className='on';modal.scrollTop=0}
 
-function hitsOf(c){let h=c.hits||1;if(h>=2)h+=rv('glove');return h}
-const dynD=c=>c.dynKind=='hp'?(P?Math.floor(P.maxHp*c.hpPct/100)*(P.maxHp>=c.hpDbl?2:1):0):c.dynKind=='blk'?(B?B.blk:0):c.dyn&&B?c.dmg+(c.per||0)*B.exh.length:c.dmg;
+function hitsOf(c){if(c.cx)return B?(B.xN||0):1;let h=c.hits||1;if(h>=2)h+=rv('glove');return h}
+const mslB=c=>B&&B.pw&&B.pw.missile&&c.n&&c.n.includes('ミサイル')?3*B.pw.missile:0;
+const dynD=c=>mslB(c)+dynD0(c);
+const dynD0=c=>c.dynKind=='vul'?c.dmg+(B&&B.e?(B.e.vul||0)*c.vper:0):c.dynKind=='msl'?c.dmg+(P?P.deck.filter(id=>CD[id]&&CD[id].n.includes('ミサイル')).length*c.mper:0):c.dynKind=='hp'?(P?Math.floor(P.maxHp*c.hpPct/100)*(P.maxHp>=c.hpDbl?2:1):0):c.dynKind=='blk'?(B?B.blk:0):c.dyn&&B?c.dmg+(c.per||0)*B.exh.length:c.dmg;
 const dispD=(c,m=1)=>B?calcP(dynD(c),m):Math.floor((dynD(c)+atkStat())*m);
-function cardDesc(c,m=1){if(c.base)return c.base.map(b=>cardDesc(CD[b],c.dm||1)).join('<br>／<br>')+'<br><i>'+c.ench.map(e=>'★'+ENCH[e]).join('<br>')+'</i>';const V={D:c.dmg?`<b>${dispD(c,m)}</b>`:'',B:`<b>${Math.max(0,(c.blk||0)+defStat())}</b>`,H:hitsOf(c),P:(c.poi||0)+rv('scepter'),V:c.vul,W:c.weak,Z:c.dz,X:c.hx,DR:c.draw,E:c.en,HL:c.heal,A:c.art,PV:c.v,PER:c.per,HP:c.hpCost,TH:c.execAt,MX:c.execX,SV:c.selfVul,DRN:c.drain,HD:c.held,L:c.left,SD:c.selfDmg,MU:c.maxUp,HPP:c.hpPct,HPD:c.hpDbl,GS:c.gstr,ES:c.estr,PE:c.pe};return c.d.replace(/\{(\w+)\}/g,(_,k)=>V[k]??'')}
-const costOf=c=>c.c+(B&&B.e&&B.e.fuseTax&&c.fused?B.e.fuseTax:0)+(B&&B.e&&B.e.dizzyPlay&&c===CD.dizzyc?1:0);
-function cardHTML(id,attr='',cls=''){const c=CD[id];return `<div class="cd t-${c.t} r-${c.r} ${c.base?'fz':''} ${cls}" ${attr}><span class="co">${c.np?'×':costOf(c)}</span><span class="nm">${c.n}</span><span class="ty">${TY[c.t]}</span><span class="ds"><span>${cardDesc(c)}</span></span></div>`}
+function cardDesc(c,m=1){if(c.base)return c.base.map(b=>cardDesc(CD[b],c.dm||1)).join('<br>／<br>')+'<br><i>'+c.ench.map(e=>'★'+ENCH[e]).join('<br>')+'</i>';const V={D:c.dmg?`<b>${dispD(c,m)}</b>`:'',B:`<b>${Math.max(0,(c.blk||0)+defStat())}</b>`,H:hitsOf(c),P:(c.poi||0)+rv('scepter'),V:c.vul,W:c.weak,Z:c.dz,X:c.hx,DR:c.draw,E:c.en,HL:c.heal,A:c.art,PV:c.v,PER:c.per,HP:c.hpCost,TH:c.execAt,MX:c.execX,SV:c.selfVul,DRN:c.drain,HD:c.held,L:c.left,SD:c.selfDmg,MU:c.maxUp,HPP:c.hpPct,HPD:c.hpDbl,GS:c.gstr,ES:c.estr,PE:c.pe,VP:c.vper,MPR:c.mper,TS:c.tstr,RP:(c.rp||0)+rv('scepter'),RN:c.rn,MP:P?Math.floor(P.maxHp/10)+rv('scepter'):'最大HPの10%'};return c.d.replace(/\{(\w+)\}/g,(_,k)=>V[k]??'')}
+const costOf=c=>Math.max(0,-(B&&B.pw&&B.pw.missile&&c.n&&c.n.includes('ミサイル')?B.pw.missile:0)+c.c+(B&&B.e&&B.e.fuseTax&&c.fused?B.e.fuseTax:0)+(B&&B.e&&B.e.dizzyPlay&&c===CD.dizzyc?1:0));
+function cardHTML(id,attr='',cls=''){const c=CD[id];return `<div class="cd t-${c.t} r-${c.r} ${c.base?'fz':''} ${cls}" ${attr}><span class="co">${c.np?'×':c.cx?'X':costOf(c)}</span><span class="nm">${c.n}</span><span class="ty">${TY[c.t]}</span><span class="ds"><span>${cardDesc(c)}</span></span></div>`}
 function showDetail(id,back){const c=CD[id];const txt=cardDesc(c)+(c.t=='p'?'パワー':'')+(c.blk?'ブロック':'')+(c.c?'エネルギー':'')+(id=='ruin'?'破滅':'');
  modal.innerHTML=`<div class="box">${cardHTML(id,'','huge')}${Object.keys(GL).filter(k=>txt.includes(k)||(k=='筋力'&&c.pw=='str')).map(k=>`<div class="gl"><b>${k}</b>：${GL[k]}</div>`).join('')}${back?'<button data-tab="card" style="width:100%">図鑑に戻る</button>':''}<p class="sub center">タップで閉じる</p></div>`;modal.className='on'}
 function showDeck(){const cnt={};P.deck.forEach(d=>cnt[d]=(cnt[d]||0)+1);
  modal.innerHTML=`<div class="box"><h2>デッキ（${P.deck.length}枚）</h2><div class="deckg">${Object.keys(cnt).sort((a,b)=>CD[a].c-CD[b].c).map(id=>`<div>${cardHTML(id)}<div class="center sub">×${cnt[id]}</div></div>`).join('')}</div><p class="sub center">タップで閉じる</p></div>`;modal.className='on'}
 
 function updHud(){
- if(!P){hudEl.className='';return}
+ updPots();if(!P){hudEl.className='';return}
  hudEl.className='on';
- hudEl.innerHTML=`<span>${P.act}層 ${Math.max(P.floor,1)}/10</span><div class="bar"><i style="width:${Math.max(0,P.hp)/P.maxHp*100}%"></i><b>HP ${Math.max(0,P.hp)}/${P.maxHp}</b></div><span class="gold">${P.gold}G</span><button class="dk" data-deck="1">デッキ${P.deck.length}</button><button class="dk" data-dex="1">図鑑</button>`+
+ hudEl.innerHTML=`<span>${P.act}層 ${Math.max(P.floor,1)}/${P.act==4?6:10}</span><div class="bar"><i style="width:${Math.max(0,P.hp)/P.maxHp*100}%"></i><b>HP ${Math.max(0,P.hp)}/${P.maxHp}</b></div><span class="gold">${P.gold}G</span><button class="dk" data-deck="1">デッキ${P.deck.length}</button><button class="dk" data-dex="1">図鑑</button>`+
  (P.relics.length?`<div class="rel">${P.relics.map(r=>`<button class="ri ${RL[r].b?'bo':RL[r].st?'sr':''}" data-r="${r}" aria-label="${RL[r].n}">${RL[r].i}</button>`).join('')}</div>`:'');
 }
-function pathBar(){let h='';for(let i=1;i<=10;i++){const t=P.path[i-1];h+=`<span class="${i<=P.floor?'done':''} ${i==P.floor+1?'now':''}">${t?KIND[t].i:(i==10?'王':i)}</span>`}return `<div class="path">${h}</div>`}
+function pathBar(){let h='';const N=P.act==4?6:10;for(let i=1;i<=N;i++){const t=P.path[i-1];h+=`<span class="${i<=P.floor?'done':''} ${i==P.floor+1?'now':''}">${t?KIND[t].i:(i==N?'王':i)}</span>`}return `<div class="path">${h}</div>`}
 
 function title(){
  P=null;updHud();H={start:newGame,dex:()=>showDex('card')};
@@ -493,11 +552,12 @@ function title(){
 }
 function newGame(){
  Object.keys(CD).forEach(k=>{if(CD[k].fused||CD[k].rg||CD[k].tmp)delete CD[k]});
- P={hp:100,maxHp:100,atk:0,def:0,eva:3,crit:5,res:0,pts:0,skipN:0,playN:0,gold:80,act:1,floor:0,deck:['punch','punch','punch','punch','punch','guard','guard','guard','guard','slap'],relics:[],path:[],rm:100,cd:50,seen:[],noRew:0,last:LASTB[rnd(0,2)]};
+ P={pots:[null,null,null],hp:100,maxHp:100,atk:0,def:0,eva:3,crit:5,res:0,pts:0,skipN:0,playN:0,gold:80,act:1,floor:0,deck:['punch','punch','punch','punch','punch','guard','guard','guard','guard','slap','swing','fluff','munch','brace','gaman'],relics:[],path:[],rm:100,cd:50,seen:[],noRew:0,last:LASTB[rnd(0,2)]};
  showKing();
 }
 
 function genOpts(f){
+ if(P.act==4)return [['battle','event','shop','elite','rest','boss'][f-1]];
  if(f==1)return['battle'];if(f==10)return['boss'];if(f==9)return['rest','shop'];
  const w={battle:10,event:8,rest:4,elite:4,shop:4},out=[];
  while(out.length<3){const keys=Object.keys(w);let r=Math.random()*keys.reduce((s,k)=>s+w[k],0);for(const k of keys){r-=w[k];if(r<=0){out.push(k);break}}}
@@ -505,40 +565,41 @@ function genOpts(f){
 }
 function showMap(){
  updHud();const f=P.floor+1,opts=genOpts(f);
- H={go:t=>{P.floor=f;P.path.push(t);if(has('sGrow')){P.maxHp+=rv('sGrow');P.hp+=rv('sGrow')}if(t=='rest')showRest();else if(t=='event'){if(Math.random()<.3){toast('？…野菜怪人が飛び出してきた！');startBattle('battle')}else showEvent()}else if(t=='shop')showShop(true);else startBattle(t)}};
- main.innerHTML=`<h2>第${P.act}層　${ACTS[P.act-1].n}</h2>`+pathBar()+`<div class="sub">ステージ${f}：どこへ進む？</div><div class="gap"></div><div class="cards">${opts.map(t=>`<button class="card" data-a="go" data-v="${t}"><span class="ic k-${t}">${KIND[t].i}</span><span class="tx"><b>${t=='boss'?(P.act==3?'ラスボス：':'')+BS[bossOf()].n:KIND[t].n+'ステージ'}</b><span>${KIND[t].d}</span></span></button>`).join('')}</div>
+ H={go:t=>{P.floor=f;P.path.push(t);if(has('sGrow')){P.maxHp+=rv('sGrow');P.hp+=rv('sGrow')}if(t=='rest')showRest();else if(t=='event'&&P.act==4)showEvent(CASTLE);else if(P.act==4&&t=='battle')startBattle('battle',{grp:pickN(ACT4.nm,3).map(k=>['n',k])});else if(P.act==4&&t=='elite')startBattle('elite',{grp:[['e','shiro'],['e','kuro']]});else if(t=='event'){if(Math.random()<.3){toast('？…野菜怪人が飛び出してきた！');startBattle('battle')}else showEvent()}else if(t=='shop')showShop(true);else startBattle(t)}};
+ main.innerHTML=`<h2>第${P.act}層　${AC().n}</h2>`+pathBar()+`<div class="sub">ステージ${f}：どこへ進む？</div><div class="gap"></div><div class="cards">${opts.map(t=>`<button class="card" data-a="go" data-v="${t}"><span class="ic k-${t}">${KIND[t].i}</span><span class="tx"><b>${t=='boss'?(P.act==4?'ラスボス：':'')+BS[bossOf()].n:KIND[t].n+'ステージ'}</b><span>${KIND[t].d}</span></span></button>`).join('')}</div>
  <div class="panel"><div class="mini"><span>攻撃 +${P.atk}</span><span>防御 +${P.def}</span><span>回避 ${P.eva}%</span><span>会心 ${P.crit}%</span><span>会心ダメ ${100+P.cd}%</span><span>抵抗 ${P.res}%</span><span>デッキ ${P.deck.length}枚</span>${P.pts?`<span style="color:var(--gold)">ポイント ${P.pts}</span>`:''}</div>
  ${P.pts?'<div class="gap"></div><button data-a="stat" style="width:100%">ポイントを振る</button>':''}</div>`;
  H.stat=()=>showStat('ステータス',showMap);
 }
 
+function mkFrom(t,k){const b=t=='e'?EL[k]:EN[k];return{...b,blk:0,str:0,poi:0,vul:0,weak:0,dz:0,x:0,mi:-1,art:0,armor:0,sleep:0,rg:0,dr:0,pumpB:0,hp:b.hp,maxHp:b.hp,sc:1,elite:t=='e',bombs:[]}}
 function mkEnemy(kind,boost=1){
- const A=ACTS[P.act-1],base={blk:0,str:0,poi:0,vul:0,weak:0,dz:0,x:0,mi:-1,art:0,armor:0,sleep:0,rg:0,dr:0,pumpB:0};
+ const A=AC(),base={blk:0,str:0,poi:0,vul:0,weak:0,dz:0,x:0,mi:-1,art:0,armor:0,sleep:0,rg:0,dr:0,pumpB:0};
  if(kind=='boss'){const b=BS[bossOf()];return{...b,...base,maxHp:b.hp,sc:1,boss:1}}
  const b=kind=='elite'?EL[pickN(A.el,1)[0]]:EN[pickN(A.nm,1)[0]];
  const f=Math.max(1,P.floor),sc=1+.07*(f-1),hp=Math.round(b.hp*sc);
  const hp2=Math.round(hp*boost);return{...b,...base,hp:hp2,maxHp:hp2,atk:b.atk*(1+.05*(f-1))*boost,sc,elite:kind=='elite'};
 }
-const dblRate=e=>e.last?1:e.boss?.5:(e.elite?[.25,.33,.5]:[.1,.2,.3])[P.act-1];
-function pickIntent(e){const one=()=>{let i;if(e.boss)i=(e.mi+1)%e.mv.length;else{do{i=rnd(0,e.mv.length-1)}while(i==e.mi&&e.mv.length>1&&!e.mv[i].a)}e.mi=i;return e.mv[i]};
+const dblRate=e=>e.dbl!=null?e.dbl:e.last?1:e.boss?.5:(e.elite?[.25,.33,.5]:[.1,.2,.3])[P.act-1];
+function pickIntent(e){if(e.fixedSeq){const t=e.ti||0;e.ti=t+1;const i=t<10?t:(t%2==0?8:9);e.mi=i;e.intent=[e.mv[i]];return}const one=()=>{let i;if(e.boss)i=(e.mi+1)%e.mv.length;else{do{i=rnd(0,e.mv.length-1)}while(i==e.mi&&e.mv.length>1&&!e.mv[i].a)}e.mi=i;return e.mv[i]};
  const m1=one();e.intent=[m1];
  if(Math.random()<dblRate(e)){const c=e.mv.filter(m=>m!==m1&&!(m1.a&&m.a));if(!c.length)return;
   let m2=c[rnd(0,c.length-1)];if(e.boss)for(let k=1;k<=e.mv.length;k++){const x=e.mv[(e.mi+k)%e.mv.length];if(c.includes(x)){m2=x;break}}
   e.intent.push(m2)}}
-const calcE=a=>{const e=B.e;return Math.max(0,Math.floor((e.atk*a+e.str)*(e.weak?.75:1)*(B.vul?1.5:1)*(e.softNow?.7:1)*(e.dmgX||1)+1e-9)+(e.pumpB||0))};
+const calcE=a=>{const e=B.e;return Math.max(0,Math.floor((e.atk*a+e.str)*(e.triple&&P.hp>=e.hp?3:1)*(e.weak?.75:1)*(B.vul?1.5:1)*(e.softNow?.7:1)*(e.dmgX||1)+1e-9)+(e.pumpB||0))};
 const bandB=()=>has('bandana')&&P.hp<=P.maxHp/2?rv('bandana','v2'):0;
 const addGold=n=>{if(n<=0)return;P.gold+=n;if(has('gsprout')){P.maxHp+=rv('gsprout');P.hp+=rv('gsprout')}};
 const calcP=(base,m=1)=>Math.max(0,Math.floor(m*(base+atkStat()+B.str+bandB()-(B.pen||0))*(B.weak?.75:1)*(B.e.vul?1.5:1)*(has('fang')?1-rv('fang','v2')/100:1)*(has('edge')&&P.hp<=P.maxHp*rv('edge')/100?1+rv('edge','v2')/100:1)));
-function intentText(e){return (e.intent.length>1?'【2回行動】':'')+e.intent.map(m=>{const p=[];if(m.bomb)p.push(`爆弾設置（${m.fuse}ターン後に${calcE(m.bomb)}）`);if(m.a)p.push(`攻撃${calcE(m.a)}${m.h>1?'×'+m.h:''}`);if(m.b)p.push('防御');if(m.s)p.push('強化');if(m.hl)p.push('回復');if(Object.keys(EMAP).some(k=>m[k])||m.bl||m.dc||m.sd||m.dd||m.stunCh)p.push('妨害');if(m.rg)p.push('再生');return `${m.n}（${p.join('＋')}）`}).join('→')}
-function moveDesc(m){const p=[];if(m.sd)p.push(`筋力低下${m.sd}`);if(m.dd)p.push(`防御低下${m.dd}`);if(m.stunCh)p.push(`${m.stunCh}%でスタン`);if(m.stunX)p.push(`スタン中なら${m.stunX}倍`);if(m.rg)p.push(`再生${m.rg}`);if(m.bomb)p.push(`${m.fuse}ターン後に${calcE(m.bomb)}ダメージの爆弾`);if(m.a)p.push(`${calcE(m.a)}ダメージ${m.h>1?'×'+m.h:''}`);if(m.b)p.push(`ブロック${Math.round(m.b*B.e.sc)}`);if(m.s)p.push(`筋力+${m.s}`);if(m.hl)p.push(`HP回復${Math.round(m.hl*B.e.sc)}`);for(const k in EMAP)if(m[k])p.push(`${PST[EMAP[k]]}${m[k]}`);if(m.bl)p.push(`出血カード${m.bl}`);if(m.dc)p.push(`めまいカード${m.dc}`);return p.join('・')}
+function intentText(e){return (e.intent.length>1?'【2回行動】':'')+e.intent.map(m=>{if(m.hide)return `${m.n}（何！）`;const p=[];if(m.bomb)p.push(`爆弾設置（${m.fuse}ターン後に${calcE(m.bomb)}）`);if(m.a)p.push(`攻撃${calcE(m.a)}${m.h>1?'×'+m.h:''}`);if(m.b)p.push('防御');if(m.s||m.allyStr||m.allyDef)p.push('強化');if(m.hl||m.allyHl)p.push('回復');if(m.allyB)p.push('防御');if(m.pStr||m.pDef)p.push('妨害');if(Object.keys(EMAP).some(k=>m[k])||m.chaos||m.drw||m.bl||m.dc||m.sd||m.dd||m.stunCh)p.push('妨害');if(m.rg)p.push('再生');return `${m.n}（${p.join('＋')}）`}).join('→')}
+function moveDesc(m){if(m.hide)return '何！';const p=[];if(m.ruinHit)p.push('破滅の刻印を山札に1枚加え、刻印の数だけ5ダメージ');if(m.rep85)p.push('85%の確率でもう一度（続く限り）');if(m.allyStr)p.push(`味方全員 筋力+${m.allyStr}`);if(m.pStr)p.push(`相手の筋力-${m.pStr}`);if(m.allyDef)p.push(`味方全員 防御+${m.allyDef}`);if(m.pDef)p.push(`相手の防御-${m.pDef}`);if(m.allyB)p.push(`味方全員にブロック${m.allyB}`);if(m.allyHl)p.push(`味方全員 HP${m.allyHl}回復`);if(m.echoAlly)p.push('ほかの味方も同じ技で続く（味方がいなければ自分）');if(m.chaos)p.push('以降カードを使うたびランダムな手札が捨て札へ、25%で1枚引く');if(m.drw)p.push(`ドロー枚数低下${m.drw}（2ターン）`);if(m.sd)p.push(`筋力低下${m.sd}`);if(m.dd)p.push(`防御低下${m.dd}`);if(m.stunCh)p.push(`${m.stunCh}%でスタン`);if(m.stunX)p.push(`スタン中なら${m.stunX}倍`);if(m.rg)p.push(`再生${m.rg}`);if(m.bomb)p.push(`${m.fuse}ターン後に${calcE(m.bomb)}ダメージの爆弾`);if(m.a)p.push(`${calcE(m.a)}ダメージ${m.h>1?'×'+m.h:''}`);if(m.b)p.push(`ブロック${Math.round(m.b*B.e.sc)}`);if(m.s)p.push(`筋力+${m.s}`);if(m.hl)p.push(`HP回復${Math.round(m.hl*B.e.sc)}`);for(const k in EMAP)if(m[k])p.push(`${PST[EMAP[k]]}${m[k]}`);if(m.bl)p.push(`出血カード${m.bl}`);if(m.dc)p.push(`めまいカード${m.dc}`);return p.join('・')}
 const critRate=()=>(P.crit+rv('glass'))/100;
 const evade=()=>Math.min(.6,(P.eva+rv('foot'))/100);
 
 function startBattle(kind,opt={}){
- const e=mkEnemy(kind,opt.boost||1);
+ let e=mkEnemy(kind,opt.boost||1);const grp=opt.grp?opt.grp.map(([t,k])=>mkFrom(t,k)):null;if(grp)e=grp[0];
  B={e,kind,draw:shuffle(P.deck),hand:[],disc:[],exh:[],en:0,blk:0,armor:0,art:0,defM:0,noDraw:0,str:rv('bandana'),vul:0,weak:0,dz:0,x:0,baby:0,bind:0,doom:0,poi:0,dodge:0,first:1,pw:{},turn:0,played:0,pids:[]};
  if(P.mtBuff>0){B.str+=3;P.mtBuff--;setTimeout(()=>fx('p','筋力+3','buf'),300)}
- B.opt=opt;B.tmpN=0;
+ B.opt=opt;B.tmpN=0;B.mins=[];if(e.big)B.boss=e;if(grp){B.group=1;B.grp=grp;grp.slice(1).forEach(x=>{x.art=x.startArt||0;x.vul+=rv('scope')+rv('doll');x.weak+=rv('powder')+rv('doll','v2');pickIntent(x)})}
  if(e.curseStart){B.vul+=99;B.weak+=99;B.x+=99;B.str-=3;B.defM+=3;B.lock=1}
  if(P.defDown){B.defM=2;P.defDown=0}
  if(P.enDown>0){B.enM=1;P.enDown--;setTimeout(()=>fx('p','エネルギー-1','deb'),300)}
@@ -549,16 +610,16 @@ function startBattle(kind,opt={}){
  e.art=e.startArt||0;
  e.vul+=rv('scope')+rv('doll');e.weak+=rv('powder')+rv('doll','v2');
  pickIntent(e);
- main.innerHTML=pathBar()+`<div id="stage" class="${ACTS[P.act-1].cls}">
+ main.innerHTML=pathBar()+`<div id="stage" class="${AC().cls}${e.big?' bigE':''}${grp?' grpE':''}">
   <div class="pbox"><div>うさみみ</div><div class="st" id="pst"></div></div>
   <div class="ebox"><div id="ename"></div><div class="bar"><i id="ehp"></i><b id="ehpt"></b></div><div class="st" id="est"></div><div class="intent" id="int" role="button"></div></div>
-  <div class="ent" id="en">${img(e.s,kind=='battle'?5:6)}<div class="shadow"></div></div>
+  <div class="ent" id="en">${img(e.s,e.big?1.4:(kind=='battle'?5:6))}<div class="shadow"></div></div>
   <div class="ent" id="pl">${img('hero',4)}<div class="shadow"></div></div>
-  <div id="elog"></div>
+  <div id="mins"></div><div id="elog"></div>
  </div>
  <div class="ctl"><div class="orb" id="orb"></div><div class="pile" id="pile"></div><button class="end" data-a="end">ターン終了</button></div>
  <div id="hand"></div>`;
- H={end:endTurn};
+ H={end:endTurn,tg:v=>{if(!B||!multi()||B.picking)return;const t=v=='b'?B.boss:(B.group?B.grp:B.mins)[+v];if(t&&t.hp>0){B.e=t;ub();toast(`ターゲット：${t.n}`)}}};
  log(kind=='boss'?`${e.n}が立ちはだかる！`:`${e.n}が現れた！`);
  if(has('whis'))e.hp-=rv('whis');
  startTurn();
@@ -568,23 +629,24 @@ function drawN(n){if(B.noDraw)return;for(let i=0;i<n;i++){if(B.hand.length>=10)b
 function gainBlk(n){n=Math.round(n);if(n<=0)return;B.blk+=n;fx('p','盾+'+n,'blk')}
 function eDeb(k,n,label){const e=B.e;if(e.art>0){e.art--;fx('e','アーティファクト','blk');return false}e[k]+=n;fx('e',label,'deb');if(has('prank'))healP(rv('prank'));return true}
 function addPoi(n){n+=rv('scepter');eDeb('poi',n,'毒+'+n)}
-function loseHp(n){if(B&&has('lid')){const left=Math.max(0,rv('lid')-(B.lost||0));if(n>left){n=left;fx('p','鍋ぶた!','blk')}B.lost=(B.lost||0)+n}if(n<=0)return;
+function loseHp(n){if(B&&n>0)B.hurtT=(B.hurtT||0)+n;if(B&&has('lid')){const left=Math.max(0,rv('lid')-(B.lost||0));if(n>left){n=left;fx('p','鍋ぶた!','blk')}B.lost=(B.lost||0)+n}if(n<=0)return;
  P.hp-=n;fx('p','-'+n,'dmg');shake('p');
  if(B&&has('surprise')&&!B.hurt){B.hurt=1;drawN(rv('surprise'));fx('p','びっくり！','buf')}
+ if(P.hp<=0&&P.pots&&P.pots.includes('phoenix')){P.pots[P.pots.indexOf('phoenix')]=null;P.hp=Math.min(30,P.maxHp);fx('p','復活！','heal');log('ふっかつのポーションでHP30で復活した！');updPots()}
  if(P.hp<=0&&has('phoe')){P.hp=Math.max(1,Math.round(P.maxHp*rv('phoe')/100));P.relics=P.relics.filter(r=>r!='phoe');fx('p','不死鳥!','buf');log('不死鳥の羽で復活した！')}}
 function tmpCard(orig){const id='tmp'+(B.tmpN++)+'_'+Date.now().toString(36);CD[id]={...CD[orig],c:0,tmp:1,orig};return id}
-const realId=id=>CD[id].tmp?CD[id].orig:id;
+const realId=id=>CD[id].tmp&&!CD[id].keepTmp?CD[id].orig:id;
 function lockFix(){if(B&&B.lock){B.vul=Math.max(B.vul,99);B.weak=Math.max(B.weak,99);B.x=Math.max(B.x,99)}}
-function clearP(){Object.keys(PST).forEach(k=>B[k]=0);lockFix()}
+function clearP(){if(B){B.drwT=0;B.drw=0}Object.keys(PST).forEach(k=>B[k]=0);lockFix()}
 function pDmg(n){n=Math.round(n);const a=Math.min(B.blk,n);B.blk-=a;n-=a;if(n>0)loseHp(n);else fx('p','ガード','blk')}
 function morph(e){const n=BS[e.next];Object.assign(e,{...n,maxHp:n.hp,hp:n.hp,blk:0,str:0,poi:0,vul:0,weak:0,dz:0,x:0,mi:-1,art:0,armor:0,sleep:0,rg:0,dr:0,pumpB:0,angry:0,endTurnHit:0,next:n.next,bombs:[]});pickIntent(e);const el=$('#en');if(el)el.innerHTML=img(n.s,6)+'<div class="shadow"></div>';log(`${e.n}が真の姿を現した！`);fx('e','第二形態！','buf')}
 function exh(id){if(B.e.dizzyStr&&realId(id)=='dizzyc'&&B.e.hp>0){B.e.str+=1;fx('e','筋力+1','buf')}B.exh.push(id);if(has('trash')&&B.e.hp>0){const v=rv('trash');hurtE(v,'燃 ')}}
 function startTurn(){
- B.turn++;lockFix();B.lost=0;B.e.tdmg=0;B.e.capHit=0;
+ B.turn++;lockFix();B.lost=0;B.fuseN=0;B.potDr=0;allE().forEach(x=>{x.tdmg=0;x.capHit=0});
  if(B.stunNext){B.stunNext=0;B.stunTurn=1;setTimeout(()=>{fx('p','スタン','deb');log('スタンして動けない！')},200)}
  if(B.e.artPerTurn)B.e.art+=B.e.artPerTurn;
  if(B.e.selfDeb){B.e.vul+=B.e.selfDeb;B.e.weak+=B.e.selfDeb}
- if(B.e.turn4&&B.turn==4){B.e.dmgX=2;B.e.str+=2;log(`${B.e.n}の力が目覚めた！与ダメージ2倍`)}B.noDraw=0;B.played=0;B.atkN=0;B.othN=0;B.pids=[];if(!has('earmuff'))B.blk=0;
+ if(B.e.turn4&&B.turn==4){B.e.dmgX=2;B.e.str+=2;log(`${B.e.n}の力が目覚めた！与ダメージ2倍`)}B.noDraw=0;B.played=0;B.atkN=0;B.othN=0;B.pids=[];if(!has('earmuff'))B.blk=0;if(B.pw.gaman&&B.hurtT>0){const g=Math.floor(B.hurtT*B.pw.gaman/100);if(g>0){gainBlk(g);fx('p','がまん+'+g,'blk')}}B.hurtT=0;
  if(B.poi>0){loseHp(B.poi);B.poi--;if(P.hp<=0){ub();return setTimeout(lose,600)}}
  B.en=maxEn()+(B.turn==1?rv('nasu'):0)+(B.pw.hEn||0)+(B.carry||0);B.carry=0;
  if(has('hglass')){P.hg=(P.hg||0)+1;if(P.hg>=rv('hglass')){P.hg=0;B.en+=rv('hglass','v2');fx('p','砂時計 エネルギー+'+rv('hglass','v2'),'buf')}}
@@ -595,8 +657,10 @@ function startTurn(){
  if(B.pw.metal)gainBlk(B.pw.metal);
  if(B.pw.pfield)addPoi(B.pw.pfield);
  if(has('sprout'))healP(rv('sprout'));
- drawN(5+rv('moon')+(B.kind=='elite'?rv('sFlag'):0)+(B.pw.harvest||0)+(B.turn==1?rv('clover'):0)+(B.extra||0));B.extra=0;
+ drawN(-(B.drwT>0?B.drw:0)+5+rv('moon')+(B.kind=='elite'?rv('sFlag'):0)+(B.pw.harvest||0)+(B.turn==1?rv('clover'):0)+(B.extra||0));B.extra=0;
+ if(B.potIns>0&&!B.potInsNow){B.potIns--;drawN(2);fx('p','さきよみ','buf');setTimeout(()=>{if(B&&B.hand.length)pickHand('さきよみ：廃棄するカードをタップ').then(i=>{if(i>=0&&B){const id=B.hand.splice(i,1)[0];exh(realId(id));fx('p','廃棄','deb')}ub()})},250)}B.potInsNow=0;
  if(has('iAtk')&&B.hand.length<10){const pool=Object.keys(CD).filter(k=>CD[k].t=='a'&&'cur'.includes(CD[k].r)&&!CD[k].tmp&&!CD[k].fused);B.hand.push(tmpCard(pickN(pool,1)[0]))}
+ if(B.turn==1&&has('sStrike')&&B.e.hp>0){const d=Math.round(B.e.maxHp*rv('sStrike')/100);hurtE(d,'先制ラッパ ');log(`王家の先制ラッパ！${d}ダメージ`)}
  if(B.turn==1&&has('iPower')&&B.hand.length<10){const ps=B.draw.filter(x=>CD[x].t=='p');if(ps.length){const pid=ps[rnd(0,ps.length-1)];B.draw.splice(B.draw.indexOf(pid),1);B.hand.push(tmpCard(pid))}}
  if(B.pw.owl){loseHp(B.pw.owl);drawN(B.pw.owl)}
  if(B.pw.demon){B.str+=B.pw.demon;fx('p','筋力+'+B.pw.demon,'buf')}
@@ -607,11 +671,11 @@ function startTurn(){
 const em=(v,cls,label,key)=>v?`<em class="${cls}" data-g="${key||label}">${label}${v===true?'':v}</em>`:'';
 function ub(){
  updHud();if(!B||!$('#stage'))return;const e=B.e;
- $('#ename').textContent=e.n+(e.elite?'（強敵）':'');
+ $('#ename').textContent=e.n+(e.elite?'（強敵）':'')+(multi()&&foes().length>1?' ◎ターゲット':'');rEnts();
  $('#ehp').style.width=Math.max(0,e.hp/e.maxHp*100)+'%';$('#ehpt').textContent=`${Math.max(0,e.hp)}/${e.maxHp}`;
- $('#est').innerHTML=em(e.blk,'b','盾','ブロック')+em(e.str,'s','筋力')+em(e.poi,'p','毒')+em(e.vul,'v','弱体')+em(e.weak,'w','ふにゃ')+em(e.dz,'z','めまい')+em(e.x,'x','阻害')+em(e.art,'z','アーティファクト')+em(e.armor,'b','アーマー')+em(e.sleep,'w','眠り')+em(e.rg,'p','再生')+(e.flatDr?`<em>被ダメ-${e.flatDr}</em>`:'')+(e.dmgX>1?'<em class="s">与ダメ2倍</em>':'')+(e.drStack&&e.dr?`<em>被ダメ-${e.dr}</em>`:'')+(e.pumpB?`<em class="v">次の被ダメ+${e.pumpB}</em>`:'')+(e.bombs||[]).map(b=>`<em class="s">爆弾 あと${b.t}ターン(${calcE(b.a)})</em>`).join('')+(e.ps?`<em class="dm" data-ps="1">パッシブ</em>`:'')+(e.cap?`<em>被ダメ${e.tdmg||0}/${e.cap}</em>`:'')+(e.soft?`<em>被ダメ${e.tdmg||0}/${e.soft}</em>`:'');
+ $('#est').innerHTML=em(e.blk,'b','盾','ブロック')+em(e.str,'s','筋力')+em(e.poi,'p','毒')+em(e.vul,'v','弱体')+em(e.weak,'w','ふにゃ')+em(e.dz,'z','めまい')+em(e.x,'x','阻害')+em(e.art,'z','アーティファクト')+em(e.armor,'b','アーマー')+em(e.sleep,'w','眠り')+em(e.rg,'p','再生')+(e.flatDr?`<em>被ダメ-${e.flatDr}</em>`:'')+(e.dmgX>1?'<em class="s">与ダメ2倍</em>':'')+(e.drStack&&e.dr?`<em>被ダメ-${e.dr}</em>`:'')+(e.pumpB?`<em class="v">次の被ダメ+${e.pumpB}</em>`:'')+(e.bombs||[]).map(b=>`<em class="s">爆弾 あと${b.t}ターン(${calcE(b.a)})</em>`).join('')+(e.ps?`<em class="dm" data-ps="1">パッシブ</em>`:'')+(e.cap?`<em>被ダメ${e.tdmg||0}/${e.cap}</em>`:'')+(e.soft?`<em>被ダメ${e.tdmg||0}/${e.soft}</em>`:'')+(e.rage?`<em class="s">次の攻撃+${e.rage}</em>`:'')+(e.edef?`<em class="b">防御+${e.edef}</em>`:'');
  const pw=B.pw,a=atkStat()+B.str+bandB();
- $('#pst').innerHTML=em(B.blk,'b','盾','ブロック')+(a?`<em class="s" data-g="筋力">攻${a>0?'+':''}${a}</em>`:'')+em(B.vigor,'s','活力')+(B.pen?`<em class="v">メロン-${B.pen}</em>`:'')+em(B.regen,'p','再生')+(B.stunTurn||B.stunNext?'<em class="v" data-g="スタン">スタン</em>':'')+em(B.vul,'v','弱体')+em(B.weak,'w','ふにゃ')+em(B.dz,'z','めまい')+em(B.x,'x','阻害')+em(B.baby,'bb','赤ちゃん')+em(B.bind,'bd',`束縛(${B.played}/3)`,'束縛').replace(/\)(\d+)</,')<')+em(B.doom,'dm','破滅')+em(B.poi,'p','毒')+(B.dodge?'<em>回避</em>':'')+(B.dr?`<em class="b">被ダメ-${B.dr}</em>`:'')+(B.helm?'<em class="b">兜</em>':'')+em(pw.metal,'b','鉄壁')+em(pw.pfield,'p','毒の大地')+em(pw.spirit,'','闘志')+em(pw.harvest,'','収穫+')+em(pw.res,'','抵抗+','状態異常抵抗')+em(B.echo,'s','やまびこ')+(has('hglass')?`<em>砂時計${P.hg||0}/${rv('hglass')}</em>`:'')+(B.carry?`<em>持ち越し${B.carry}</em>`:'')+em(B.armor,'b','アーマー')+em(B.art,'z','アーティファクト')+em(B.defM,'v','防御-','防御')+(B.noDraw?'<em>ドロー不可</em>':'')+em(pw.demon,'s','覚醒')+em(pw.devour,'s','むしゃ')+em(pw.punish,'s','隙あり');
+ $('#pst').innerHTML=em(B.blk,'b','盾','ブロック')+(a?`<em class="s" data-g="筋力">攻${a>0?'+':''}${a}</em>`:'')+em(B.vigor,'s','活力')+(B.pen?`<em class="v">メロン-${B.pen}</em>`:'')+em(B.regen,'p','再生')+(B.stunTurn||B.stunNext?'<em class="v" data-g="スタン">スタン</em>':'')+em(B.vul,'v','弱体')+em(B.weak,'w','ふにゃ')+em(B.dz,'z','めまい')+em(B.x,'x','阻害')+em(B.baby,'bb','赤ちゃん')+em(B.bind,'bd',`束縛(${B.played}/3)`,'束縛').replace(/\)(\d+)</,')<')+em(B.doom,'dm','破滅')+(B.drwT>0?`<em class="v" data-g="ドロー枚数低下">ドロー-${B.drw}(${B.drwT})</em>`:'')+(B.chaos?'<em class="v" data-g="何やってんの">何やってんの</em>':'')+em(B.poi,'p','毒')+(B.dodge?'<em>回避</em>':'')+(B.dr?`<em class="b">被ダメ-${B.dr}</em>`:'')+(B.helm?'<em class="b">兜</em>':'')+em(pw.metal,'b','鉄壁')+em(pw.pfield,'p','毒の大地')+em(pw.spirit,'','闘志')+em(pw.harvest,'','収穫+')+em(pw.res,'','抵抗+','状態異常抵抗')+em(B.echo,'s','やまびこ')+(has('hglass')?`<em>砂時計${P.hg||0}/${rv('hglass')}</em>`:'')+(B.carry?`<em>持ち越し${B.carry}</em>`:'')+em(B.armor,'b','アーマー')+em(B.art,'z','アーティファクト')+em(B.defM,'v','防御-','防御')+(B.noDraw?'<em>ドロー不可</em>':'')+em(pw.demon,'s','覚醒')+em(pw.devour,'s','むしゃ')+em(pw.punish,'s','隙あり')+(B.potDr?`<em class="b">被ダメ-${B.potDr}</em>`:'')+(B.potIns?`<em class="s" data-g="さきよみ">さきよみ${B.potIns}</em>`:'')+em(pw.gaman,'b','がまん','がまんの心')+em(pw.missile,'s','ミサイル工場')+em(pw.ptwice,'p','毒のめぐり')+(B.tstr?`<em class="s" data-g="一時筋力">一時筋力+${B.tstr}</em>`:'');
  $('#int').textContent='次：'+(e.stunNext?'スタン中（行動なし）':e.sleep>0?'眠り（行動なし）':intentText(e));
  $('#orb').textContent=`${B.en}/${maxEn()}`;
  $('#pile').innerHTML=`山札 ${B.draw.length}<br>捨札 ${B.disc.length}${B.exh.length?'・廃棄 '+B.exh.length:''}`;
@@ -630,12 +694,15 @@ function hurtE(n,label,cls,atk){const e=B.e;if(n<=0)return 0;
  if(e.drStack){n=Math.max(0,n-e.dr);if(n<=0){fx('e','軽減','blk');return 0}}
  if(e.flatDr){n=Math.max(0,n-e.flatDr);if(n<=0){fx('e','軽減','blk');return 0}}
  if(e.cap){const left=Math.max(0,e.cap-(e.tdmg||0));if(n>left){n=left;fx('e','上限!','blk')}}
+ if(B.group&&e.hp>0&&n>=e.hp){const pr=B.grp.find(x=>x!==e&&x.hp>0&&x.guardAlly&&x.hp>=x.maxHp*.25);if(pr){const d=Math.max(1,Math.ceil(n*.05));pr.hp=Math.max(1,pr.hp-d);fx('e',`かばう -${d}`,'blk');log(`${pr.n}が${e.n}をかばった！（${d}ダメージ）`);return 0}}
  e.tdmg=(e.tdmg||0)+n;e.hp=Math.max(0,e.hp-n);if(label!==null&&n>0)fx('e',(label||'')+'-'+n,cls||'dmg');if(n>0)shake('e');
+ if(e.hp<=0&&e.minion){removeMin(e);return n}
+ if(e.hp<=0&&B.group){const f=foes();if(f.length){B.e=f[0];log(`${e.n}をたおした！`);ub();return n}}
  if(e.hp<=0&&e.next){morph(e);return n}
  if(e.halfStr&&!e.halfDone&&e.hp>0&&e.hp<=e.maxHp/2){e.halfDone=1;e.str+=e.halfStr;fx('e','筋力+'+e.halfStr,'buf')}
  if(n>0&&atk&&e.hitStr&&e.hp>0){e.str+=e.hitStr}
  if(n>0&&atk&&e.dizzyOnAtk&&e.hp>0)addStatusCards('dizzyc',1,'draw');
- if(n>0){if(e.drStack)e.dr++;if(e.hitBlk)e.blk+=e.hitBlk;if(e.leech){healP(1);e.blk+=3}if(atk&&e.sleep>0)e.sleep--}
+ if(n>0&&e.rageHit&&e.hp>0)e.rage=(e.rage||0)+e.rageHit;if(n>0){if(e.drStack)e.dr++;if(e.hitBlk)e.blk+=e.hitBlk;if(e.leech){healP(1);e.blk+=3}if(atk&&e.sleep>0)e.sleep--}
  if(e.cap&&e.tdmg>=e.cap&&!e.capHit){e.capHit=1;e.weak+=1;fx('e','ふにゃ','deb')}
  if(e.stunAt&&!e.stunned&&e.hp>0&&e.hp<=Math.round(e.maxHp*e.stunAt/124)){e.stunned=1;e.stunNext=1;log(`${e.n}はよろめいた！次の行動はスタン`)}
  return n}
@@ -649,7 +716,7 @@ function hitP(raw){
  if(B.dodge){B.dodge=0;fx('p','回避!','miss');dodged();return}
  if(B.e.dz&&Math.random()<.2){fx('p','MISS','miss');return}
  if(Math.random()<evade()){fx('p','回避!','miss');dodged();return}
- let d=Math.max(0,raw-(B.dr||0));if(B.helm){d=Math.floor(d*(1-RL.helm.v/100));B.helm=0;fx('p','兜!','blk')}const a=Math.min(B.blk,d);B.blk-=a;d-=a;
+ let d=Math.max(0,raw-(B.dr||0)-(B.potDr||0));if(B.helm){d=Math.floor(d*(1-RL.helm.v/100));B.helm=0;fx('p','兜!','blk')}const a=Math.min(B.blk,d);B.blk-=a;d-=a;
  if(d>0)loseHp(d);else fx('p','ガード','blk');
  if(has('thorn'))hurtE(rv('thorn'),null);
 }
@@ -661,6 +728,9 @@ function debuffP(k,n){
 }
 function addStatusCards(id,n,where){if(blocked())return;for(let i=0;i<n;i++){if(where=='draw')B.draw.splice(rnd(0,B.draw.length),0,id);else B.disc.push(id)}fx('p',`${CD[id].n}カード+${n}`,'deb')}
 function pickHand(msg){return new Promise(res=>{if(!B.hand.length)return res(-1);B.picking=res;toast(msg);log(msg);ub()})}
+const foes=()=>allE().filter(x=>x.hp>0);
+const pickFoe=()=>{const f=foes();return f[rnd(0,f.length-1)]};
+async function onFoe(t,f){const o=B.e;B.e=t;try{return await f()}finally{B.e=o.hp>0||!multi()?o:(B.e.hp>0?B.e:(foes()[0]||o))}}
 async function runCard(c,mult){
  const e=B.e;
  if(c.fx=='exhPick'){const i=await pickHand('廃棄するカードをタップ');if(i>=0){const id=B.hand.splice(i,1)[0];exh(id);fx('p','廃棄','deb')}ub()}
@@ -668,7 +738,10 @@ async function runCard(c,mult){
  if(c.fx=='topPlay'){if(!B.draw.length&&B.disc.length){B.draw=shuffle(B.disc);B.disc=[]}const tid=B.draw.pop();if(tid){const tc=CD[tid];log(`運だめし：「${tc.n}」！`);if(!tc.np){if(tc.base){for(const b of tc.base){if(e.hp<=0)break;await runCard(CD[b],tc.dm||1)}}else await runCard(tc,1)}exh(realId(tid));ub()}}
  if(c.fx=='exhAll'){while(B.hand.length)exh(B.hand.pop());ub()}
  if(c.fx=='offer'){P.maxHp=Math.max(1,P.maxHp-c.hpCost);P.hp=Math.min(P.hp,P.maxHp);fx('p','最大HP-'+c.hpCost,'deb')}
- if(c.dmg){await lunge('p');const m2=(c.fx=='exec'&&e.hp<=e.maxHp*(c.execAt||30)/100?(c.execX||3):1)*mult,base=dynD(c);
+ if(c.dmg&&(c.aoe||c.rnd)){await lunge('p');const base=dynD(c);
+  for(let k=0;k<hitsOf(c);k++){const ts=c.aoe?foes():[pickFoe()];for(const t of ts){if(t.hp<=0)continue;await onFoe(t,async()=>{const d=dealE(base,c.pierce,mult);if(c.drain)healP(d*c.drain/100);if(has('fang'))healP(d*rv('fang')/100);if(has('vial')&&d>0)eDeb('poi',rv('vial'),'毒');if(c.poi&&c.rnd&&t.hp>0)addPoi(c.poi)})}ub();await wait(170)}
+  if(B.pw.spirit)gainBlk(B.pw.spirit);B.vigor=0}
+ else if(c.dmg){await lunge('p');const m2=(c.fx=='exec'&&e.hp<=e.maxHp*(c.execAt||30)/100?(c.execX||3):1)*mult,base=dynD(c);
   for(let k=0;k<hitsOf(c);k++){if(e.hp<=0)break;const d=dealE(base,c.pierce,m2);if(c.drain)healP(d*c.drain/100);if(has('fang'))healP(d*rv('fang')/100);if(has('vial')&&d>0)eDeb('poi',rv('vial'),'毒');ub();await wait(170)}
   if(B.pw.spirit)gainBlk(B.pw.spirit);B.vigor=0}
  if(c.blk)gainBlk(Math.max(0,c.blk+defStat()));
@@ -685,7 +758,12 @@ async function runCard(c,mult){
  if(c.fx=='noDraw')B.noDraw=1;
  if(c.art){B.art+=c.art;fx('p','アーティファクト+'+c.art,'blk')}
  if(c.en)B.en+=c.en;
- if(c.poi)addPoi(c.poi);
+ if(c.poi&&!c.rnd)addPoi(c.poi);
+ if(c.fx=='rndPoi'){for(let k=0;k<c.rn;k++){const t=pickFoe();if(t)await onFoe(t,async()=>addPoi(c.rp));ub();await wait(120)}}
+ if(c.fx=='pdrop')addPoi(Math.floor(P.maxHp/10));
+ if(c.tstr){B.str+=c.tstr;B.tstr=(B.tstr||0)+c.tstr;fx('p','筋力+'+c.tstr,'buf')}
+ if(c.fx=='top3'){const ids=[];for(let k=0;k<3;k++){if(!B.draw.length&&B.disc.length){B.draw=shuffle(B.disc);B.disc=[]}const t=B.draw.pop();if(t)ids.push(t)}
+  for(const tid of shuffle(ids)){const tc=CD[tid];log(`気まぐれ：「${tc.n}」！`);if(e.hp>0&&!tc.np){if(tc.base){for(const b of tc.base){if(e.hp<=0)break;await runCard(CD[b],tc.dm||1)}}else await runCard(tc,1)}if(tc.t!='p')B.disc.push(realId(tid));ub();await wait(200)}}
  if(c.vul){if(eDeb('vul',c.vul,'弱体')&&B.pw.vulDraw)drawN(B.pw.vulDraw)}
  if(c.weak)eDeb('weak',c.weak,'ふにゃ');
  if(c.dz)eDeb('dz',c.dz,'めまい');
@@ -695,6 +773,7 @@ async function runCard(c,mult){
  if(c.pw){B.pw[c.pw]=(B.pw[c.pw]||0)+c.v;if(c.pw=='armor'){B.armor+=c.v;fx('p','アーマー+'+c.v,'blk')}if(c.pw=='str'){B.str+=c.v;fx('p','筋力+'+c.v,'buf')}}
  if(c.fx=='pdouble'){e.poi*=2;fx('e','毒×2','deb')}
  if(c.fx=='bdouble')gainBlk(B.blk);
+ if(c.fx=='vdouble'&&e.vul>0){e.vul*=2;fx('e','弱体×2','deb')}
  if(c.fx=='cleanse'){clearP();fx('p','浄化!','heal')}
  if(c.dodge)B.dodge=1;
 }
@@ -704,11 +783,14 @@ async function play(i){
  if(B.bind&&B.played>=3){toast('束縛：このターンはもうカードを使えない！');return}
  if(B.stunTurn){toast('スタン中：このターンはカードを使えない！');return}
  if(costOf(c)>B.en){toast('エネルギーが足りない！');return}
- busy=1;B.en-=costOf(c);B.hand.splice(i,1);B.played++;if(c.t=='a')B.atkN++;else B.othN++;
+ if(c.base&&B.boss&&B.boss.fuseOnce&&B.boss.hp>0&&(B.fuseN||0)>=1){toast('バルマンさん：合成カードは1ターンに1回まで！');return}
+ if(c.base)B.fuseN=(B.fuseN||0)+1;
+ busy=1;if(c.cx){B.xN=B.en;B.en=0}else B.en-=costOf(c);B.hand.splice(i,1);B.played++;if(c.t=='a')B.atkN++;else B.othN++;
  if(c.t!='p'&&c.t!='c')B.pids.push(id);log(`「${c.n}」！`);ub();
  const reps=B.echo>0&&id!=='echo'?2:1;if(reps>1){B.echo--;fx('p','やまびこ！','buf')}
  for(let r=0;r<reps;r++){if(r&&(e.hp<=0||P.hp<=0))break;
  if(c.base){for(const b of c.base){if(e.hp<=0)break;await runCard(CD[b],c.dm||1)}}else await runCard(c,1);
+ if(c.rep){let n=0;while(foes().some(x=>x.hp>0)&&B.e.hp>0&&P.hp>0&&n<50&&Math.random()<c.rep/100){n++;fx('p','もう一度！','buf');await wait(250);await runCard(c,1)}}
  if(c.ench){c.ench.forEach(x=>{if(x=='draw')drawN(1);if(x=='dr'){B.dr=(B.dr||0)+1;fx('p','被ダメ-1','blk')}})}}
  if(c.t=='a'&&has('gaunt'))gainBlk(rv('gaunt'));
  if(c.t=='p'&&e.powDz&&e.hp>0)addStatusCards('dizzyc',1,'draw');
@@ -717,16 +799,17 @@ async function play(i){
  B.cardCnt=(B.cardCnt||0)+1;if(e.ruinPer&&B.cardCnt%e.ruinPer==0){B.draw.splice(rnd(0,B.draw.length),0,'ruin');fx('p','刻印+1','deb')}
  if(c.t=='s'&&e.hp>0){if(e.skillBlk){e.blk+=e.skillBlk;fx('e','盾+'+e.skillBlk,'blk')}if(e.skillDmg){e.pumpB+=e.skillDmg;fx('e','次の被ダメ+'+e.skillDmg,'deb')}}
  if(c.t=='p'){if(has('memo'))drawN(rv('memo'));if(has('acorn'))gainBlk(rv('acorn'))}
+ if(B.chaos&&e.hp>0){if(B.hand.length){const j=rnd(0,B.hand.length-1),did=B.hand.splice(j,1)[0];B.disc.push(realId(did));fx('p','「'+CD[did].n+'」が捨て札に','deb')}if(Math.random()<.25){drawN(1);fx('p','1枚引いた','buf')}ub()}
  if(P.hp<=0){ub();await wait(500);return lose()}
  if(c.c==0&&has('bell'))drawN(rv('bell'));
  const rid=realId(id);
  if(c.t!='p'){if(c.ex)exh(rid);else B.disc.push(rid)}
  if(has('iFour')){P.playN=(P.playN||0)+1;if(P.playN%rv('iFour')==0){drawN(rv('iFour','v2'));fx('p','呼び鈴！','buf')}}
- if(e.hp<=0){ub();await wait(450);return win()}
+ if(e.hp<=0||(B.boss&&B.boss.hp<=0)){ub();await wait(450);return win()}
  busy=0;ub();
 }
 async function endTurn(){
- if(busy||!B)return;busy=1;
+ if(busy||!B)return;busy=1;if(B.tstr){B.str-=B.tstr;B.tstr=0}
  if(has('heart')&&B.en>0)gainBlk(B.en*rv('heart'));
  if(has('heart')&&B.en>=rv('heart','v2')){clearP();fx('p','浄化!','heal')}
  if(has('battery'))B.carry=B.en;
@@ -745,28 +828,61 @@ async function endTurn(){
   if(cand.length){const id=cand[rnd(0,cand.length-1)];B.disc.splice(B.disc.lastIndexOf(id),1);exh(id);log(`破滅：「${CD[id].n}」が廃棄された`)}
   B.draw.splice(rnd(0,B.draw.length),0,'ruin');fx('p','刻印+1','deb')}
  B.pen=0;
+ if(B.pw.ptwice){for(const t of foes()){for(let k=0;k<B.pw.ptwice;k++){if(t.poi>0&&t.hp>0){await onFoe(t,async()=>{hurtE(t.poi,'毒','deb');t.poi--});ub();await wait(350)}}}if(B.e.hp<=0){ub();await wait(400);return win()}}
  if(B.e.endTurnHit){pDmg(P.maxHp*B.e.endTurnHit/100);log(`${B.e.n}の瘴気！`);ub();await wait(300);if(P.hp<=0)return lose()}
  if(B.e.steal){if(!B.draw.length&&B.disc.length){B.draw=shuffle(B.disc);B.disc=[]}const tid=B.draw.pop();if(tid){const tc=CD[tid],e=B.e;B.disc.push(realId(tid));log(`${e.n}が「${tc.n}」を奪って使った！`);
-  if(tc.t=='p'){if(!blocked()){B.stunNext=1;fx('p','スタン!','deb')}}else if(tc.t=='a'){e.str+=2;fx('e','筋力+2','buf')}else if(tc.t=='s'){e.flatDr=(e.flatDr||0)+2;fx('e','被ダメ-2','blk')}ub();await wait(300)}}
+  if(tc.t=='p'){addStatusCards('bleed',2,'disc')}else if(tc.t=='a'){e.str+=2;fx('e','筋力+2','buf')}else if(tc.t=='s'){e.flatDr=(e.flatDr||0)+2;fx('e','被ダメ-2','blk')}ub();await wait(300)}}
  ub();await wait(450);await enemyTurn();ub();
  if(P.hp<=0){await wait(600);return lose()}
  if(B.e.hp<=0){await wait(450);return win()}
  await wait(250);startTurn();
 }
-async function enemyTurn(){
- const e=B.e;B.lost=0;e.blk=0;
+function decP(){if(B.decd)return;B.decd=1;['vul','weak','dz','x','baby','bind','doom'].forEach(k=>{if(B[k])B[k]--});if(B.drwT>0){B.drwT--;if(!B.drwT)B.drw=0}}
+const multi=()=>!!(B&&(B.group||B.boss));
+const allE=()=>B.group?B.grp:B.boss?[...B.mins,B.boss]:[B.e];
+function withE(m,f){const o=B.e;B.e=m;try{return f()}finally{B.e=o}}
+async function enemyTurn(){B.decd=0;if(!multi())return enemyTurn1();const tgt=B.e;
+ for(const a of [...allE()]){if(a.hp<=0||!B)continue;B.e=a;await enemyTurn1();ub();if(P.hp<=0)return;await wait(200)}
+ B.e=(tgt.hp>0&&allE().includes(tgt))?tgt:(B.group?(foes()[0]||tgt):B.boss);if(B.boss&&B.boss.hp<=0)B.e=B.boss;ub()}
+function shake2(){}
+async function meteor(){const st=$('#stage');if(!st)return;st.classList.add('tilt');const pool=Object.keys(EN).concat(Object.keys(EL)).map(k=>(EN[k]||EL[k]).s).filter(x=>SPR[x]);
+ const lay=document.createElement('div');lay.className='mlay';st.appendChild(lay);
+ for(let i=0;i<14;i++){const m=document.createElement('div');m.className='met';m.innerHTML=img(pool[rnd(0,pool.length-1)],2);m.style.left=(30+rnd(0,70))+'%';m.style.animationDelay=(i*70)+'ms';lay.appendChild(m)}
+ await wait(1500);st.classList.remove('tilt');spawnMin();await wait(150);lay.remove()}
+function spawnMin(){if(!B.boss||B.mins.length>=3)return;const ks=[...ACTS.flatMap(a=>a.nm).map(k=>['n',k]),...ACTS.flatMap(a=>a.el).map(k=>['e',k])];const [t,k]=ks[rnd(0,ks.length-1)];const b=t=='e'?EL[k]:EN[k];const hp=Math.max(1,Math.round(b.hp/2));
+ const m={...b,blk:0,str:0,poi:0,vul:0,weak:0,dz:0,x:0,mi:-1,art:b.startArt||0,armor:0,sleep:0,rg:0,dr:0,pumpB:0,hp,maxHp:hp,sc:1,elite:t=='e',minion:1,bombs:[]};
+ B.mins.push(m);withE(m,()=>pickIntent(m));log(`${m.n}${m.elite?'（強敵）':''}が降ってきた！`);ub()}
+function removeMin(m){B.mins=B.mins.filter(x=>x!==m);log(`${m.n}をたおした！`);if(m.deathBomb&&!m.boomed){m.boomed=1;pDmg(m.deathBomb)}if(B.e===m)B.e=B.mins[0]||B.boss;ub()}
+function rEnts(){if(B.group){const en=$('#en');if(!en)return;const sc=B.grp.length>2?3:4;
+  en.innerHTML=B.grp.map((m,i)=>m.hp>0?`<div class="mn${B.e===m?' tg':''}" data-a="tg" data-v="${i}"><div class="mhp"><i style="width:${m.hp/m.maxHp*100}%"></i><b>${m.hp}</b></div><div class="mint">${withE(m,()=>m.intent.map(x=>x.a?calcE(x.a)+(x.h>1?'×'+x.h:''):x.b||x.allyB?'盾':x.hl||x.allyHl?'回復':x.s||x.allyStr||x.allyDef?'強化':'妨害').join('→'))}</div>${img(m.s,sc)}</div>`:'').join('');return}
+ const box=$('#mins');if(!box||!B.boss)return;
+ box.innerHTML=B.mins.map((m,i)=>`<div class="mn${B.e===m?' tg':''}" data-a="tg" data-v="${i}"><div class="mhp"><i style="width:${m.hp/m.maxHp*100}%"></i><b>${m.hp}</b></div><div class="mint">${withE(m,()=>m.intent.map(x=>x.a?calcE(x.a)+(x.h>1?'×'+x.h:''):x.b?'盾':x.hl?'回復':x.s?'強化':'妨害').join('→'))}</div>${img(m.s,3)}</div>`).join('');
+ const en=$('#en');if(en){en.dataset.a='tg';en.dataset.v='b';en.classList.toggle('tg',B.e===B.boss&&B.mins.length>0)}}
+async function enemyTurn1(){
+ const e=B.e;B.lost=0;e.blk=0;B.hurtT=0;
+ if(e.turnStr){e.str+=e.turnStr;fx('e','筋力+'+e.turnStr,'buf')}if(e.turnDef){e.edef=(e.edef||0)+e.turnDef;fx('e','防御+'+e.turnDef,'buf')}
  if(e.poi>0){hurtE(e.poi,'毒','deb');e.poi--;ub();await wait(400);if(e.hp<=0)return}
  if(e.bombs&&e.bombs.length){e.bombs.forEach(b=>b.t--);const boom=e.bombs.filter(b=>b.t<=0);e.bombs=e.bombs.filter(b=>b.t>0);for(const bm of boom){log('タマネギ爆弾が爆発した！');await lunge('e');hitP(calcE(bm.a));ub();await wait(350);if(P.hp<=0||e.hp<=0)return}}
  e.softNow=e.soft&&(e.tdmg||0)>=e.soft;if(e.softNow)log(`${e.n}はひるんでいる（与ダメ-30%）`);
  if(e.armorPerTurn){e.armor+=e.armorPerTurn;if(!e.armorStr&&e.armor>=e.armorAt){e.armorStr=1;e.str+=2;fx('e','筋力+2','buf')}}
- if(e.sleep>0){e.sleep--;log(`${e.n}は眠っている…`);fx('e','Zzz','miss');['vul','weak','dz','x','baby','bind','doom'].forEach(k=>{if(B[k])B[k]--});await wait(400);enemyEnd(e);return}
- if(e.stunNext){e.stunNext=0;log(`${e.n}はスタンして動けない！`);fx('e','スタン','miss');['vul','weak','dz','x','baby','bind','doom'].forEach(k=>{if(B[k])B[k]--});['vul','weak','dz','x'].forEach(k=>{if(e[k])e[k]--});await wait(500);enemyEnd(e);return}
+ if(e.sleep>0){e.sleep--;log(`${e.n}は眠っている…`);fx('e','Zzz','miss');decP();await wait(400);enemyEnd(e);return}
+ if(e.stunNext){e.stunNext=0;log(`${e.n}はスタンして動けない！`);fx('e','スタン','miss');decP();['vul','weak','dz','x'].forEach(k=>{if(e[k])e[k]--});await wait(500);enemyEnd(e);return}
  const ms=e.intent;log(`${e.n}の「${ms.map(m=>m.n).join('」→「')}」！`);
- for(const m of ms){if(m.a){await lunge('e');for(let i=0;i<(m.h||1);i++){hitP(calcE(m.a)*(m.stunX&&(B.stunNext||B.stunAfter)?m.stunX:1));ub();await wait(220);if(P.hp<=0||e.hp<=0)return}await wait(150)}}
- ['vul','weak','dz','x','baby','bind','doom'].forEach(k=>{if(B[k])B[k]--});
+ for(const m of ms){
+ if(m.drw&&!blocked()){B.drw=Math.max(B.drw||0,m.drw);B.drwT=2;fx('p','ドロー-'+m.drw,'deb');ub();await wait(150)}
+ if(m.chaos){B.chaos=1;fx('p','何やってんの！','deb')}if(m.a){await lunge('e');if(m.meteor)await meteor();let rg=e.rage||0;if(rg){fx('e','怒り+'+rg,'buf')}e.rage=0;let H_=m.h||1;if(m.ruinHit){B.draw.splice(rnd(0,B.draw.length),0,'ruin');fx('p','刻印+1','deb');H_=[...B.draw,...B.hand,...B.disc].filter(x=>realId(x)=='ruin').length;log(`破滅の刻印${H_}枚が共鳴した！`)}if(m.rep85){H_=1;while(Math.random()<.85&&H_<40)H_++}for(let i=0;i<H_;i++){hitP((i==0?rg:0)+calcE(m.a)*(m.stunX&&(B.stunNext||B.stunAfter)?m.stunX:1));ub();await wait(H_>6?70:220);if(P.hp<=0||e.hp<=0)return}
+  if(m.echoAlly){const o=foes().filter(x=>x!==e);const w=o.length?o[rnd(0,o.length-1)]:e;log(`${w.n}が同じ技で続く！`);for(let i=0;i<(m.h||1);i++){hitP(withE(w,()=>calcE(m.a)));ub();await wait(180);if(P.hp<=0)return}}
+  await wait(150)}}
+ decP();
  for(const m of ms){
  if(m.bomb){(e.bombs=e.bombs||[]).push({t:m.fuse,a:m.bomb});fx('e','爆弾設置','buf')}
- if(m.b){const v=Math.round(m.b*e.sc);e.blk+=v;fx('e','盾+'+v,'blk')}
+ if(m.allyStr){foes().forEach(x=>x.str+=m.allyStr);fx('e','味方全員 筋力+'+m.allyStr,'buf')}
+ if(m.pStr&&!blocked()){B.str-=m.pStr;fx('p','筋力-'+m.pStr,'deb')}
+ if(m.allyDef){foes().forEach(x=>x.edef=(x.edef||0)+m.allyDef);fx('e','味方全員 防御+'+m.allyDef,'buf')}
+ if(m.pDef&&!blocked()){B.defM+=m.pDef;fx('p','防御-'+m.pDef,'deb')}
+ if(m.allyB){foes().forEach(x=>{x.blk+=m.allyB+(x.edef||0)});fx('e','味方全員 盾+'+m.allyB,'blk')}
+ if(m.allyHl){for(const x of foes())withE(x,()=>healE(m.allyHl))}
+ if(m.b){const v=Math.round(m.b*e.sc)+(e.edef||0);e.blk+=v;fx('e','盾+'+v,'blk')}
  if(m.s){e.str+=m.s;fx('e','筋力+'+m.s,'buf')}
  if(m.hl)healE(m.hl*e.sc);
  if(m.rg){e.rg+=m.rg;fx('e','再生+'+m.rg,'buf')}
@@ -783,21 +899,21 @@ async function enemyTurn(){
  enemyEnd(e);
 }
 function healE(v){const e=B.e;v=Math.round(v*(e.x?.5:1));v=Math.min(v,e.maxHp-e.hp);if(v<=0)return;e.hp+=v;fx('e','+'+v,'heal');if(e.healStr){e.str+=e.healStr;fx('e','筋力+'+e.healStr,'buf')}if(e.healClean){const k=['vul','weak','dz','x','poi'].find(k=>e[k]>0);if(k){e[k]=0;fx('e','状態異常を解除','buf')}}}
-function enemyEnd(e){if(e.endBlk){e.blk+=Math.round(e.endBlk*e.sc);}if(e.armor>0){e.blk+=e.armor;e.armor--}if(e.rg>0){healE(e.rg);e.rg--}e.pumpB=0;B.stunAfter=0;e.softNow=0;pickIntent(e)}
+function enemyEnd(e){if(e.t5Hit&&B.turn==5&&e.hp>0&&!e.t5Done){e.t5Done=1;log(`${e.n}の自爆念仏！${e.hp}ダメージ`);pDmg(e.hp)}if(e.endBlk){e.blk+=Math.round(e.endBlk*e.sc);}if(e.armor>0){e.blk+=e.armor;e.armor--}if(e.rg>0){healE(e.rg);e.rg--}e.pumpB=0;B.stunAfter=0;e.softNow=0;pickIntent(e)}
 
 function rollCards(kind){const w=kind=='boss'?{r:1}:kind=='elite'?{c:35,u:45,r:20}:{c:60,u:33,r:7};const out=[];let guard=0;
  while(out.length<3&&guard++<200){let x=Math.random()*Object.values(w).reduce((a,b)=>a+b,0),rr;for(const k in w){x-=w[k];if(x<=0){rr=k;break}}
   const pool=Object.keys(CD).filter(k=>CD[k].r==rr&&!out.includes(k));if(pool.length)out.push(pickN(pool,1)[0])}return out}
 function tickRegret(){let gone=0;P.deck=P.deck.filter(id=>{if(!CD[id].rg)return true;CD[id].left--;if(CD[id].left<=0){gone++;return false}return true});return gone}
 function win(){
- if(!B)return;
+ if(!B)return;if(B.boss&&B.boss.hp<=0)B.e=B.boss;if(B.group?foes().length>0:(B.boss&&B.boss.hp>0)){busy=0;ub();return}if(B.group)B.e={...B.e,n:B.grp.map(x=>x.n).join('・')};
  if(B.e.deathBomb&&!B.e.boomed){B.e.boomed=1;log(`${B.e.n}が爆発した！`);pDmg(B.e.deathBomb*B.e.sc);ub();if(P.hp<=0){busy=0;return lose()}}const k=B.kind,e=B.e,opt=B.opt||{},errand=B.errand;busy=0;B=null;
  const gone=tickRegret();
  let g=k=='boss'?rnd(110,130):k=='elite'?rnd(60,80):rnd(30,42);if(has('gtom'))g=Math.round(g*(1+rv('gtom')/100));if(has('crown'))g=Math.round(g*(1-rv('crown','v2')/100));const nr=P.noRew;if(nr){g=0;P.noRew=0}addGold(g);
  if(has('medal'))P.hp=Math.min(P.maxHp,P.hp+rv('medal'));
  if(k=='elite'&&has('sFlag'))P.hp=Math.min(P.maxHp,P.hp+rv('sFlag','v2'));
- if(e.last)return showEnd(true);
- if(opt.goldOnly){showMsg(`${e.n}をたおした！`,`${g}G を手に入れた（待ち伏せなのでゴールドだけ）`+(gone?`<br>「後悔」が${gone}枚消えた`:''),showMap);return}
+ if(e.final)return showEnd(true);
+ if(opt.goldOnly){showMsg(`${e.n}をたおした！`,`${g}G を手に入れた（待ち伏せなのでゴールドだけ）`+potDrop(k)+(gone?`<br>「後悔」が${gone}枚消えた`:''),showMap);return}
  let extra='';
  if(errand){addGold(150);P.pts+=2;extra+='<br><br>王様のおつかいを果たした！150Gとステータスポイント2を手に入れた'}
  if(opt.bonus=='relic2'){const got=pickN(NORMAL_R.filter(r=>!P.relics.includes(r)),2);got.forEach(giveRelic);if(got.length)extra+='<br><br>兄スイカを倒した報酬：'+got.map(r=>`「${RL[r].n}」`).join('')}
@@ -809,11 +925,12 @@ function win(){
  const statThen=()=>showStat(`勝利ボーナス +${pts}`,cardThen);
  let next=statThen;
  if(k=='boss')next=()=>showRelicPick('ボスアーティファクトを選ぼう！',BOSS_R,has('sKey')&&P.act==1?()=>showRelicPick('宝物庫の鍵：もう1つ選べる！',BOSS_R,statThen,'k-brelic'):statThen,'k-brelic');
+ const ptxt=potDrop(k);
  let rtxt='';if(k=='elite'){const pool=NORMAL_R.filter(r=>!P.relics.includes(r));if(pool.length){const r=pickN(pool,1)[0];giveRelic(r);rtxt=`<br><br>レリック「${RL[r].n}」を手に入れた！<br><span class="sub">${rd(r)}</span>`}}
- showMsg(`${e.n}をたおした！`,(nr?'王様の気まぐれ宝箱の代償で、今回はゴールドとカード報酬なし…':`${g}G を手に入れた`)+(has('medal')?`（勝者のメダルでHP+${rv('medal')}）`:'')+rtxt+extra,next);
+ showMsg(`${e.n}をたおした！`,(nr?'王様の気まぐれ宝箱の代償で、今回はゴールドとカード報酬なし…':`${g}G を手に入れた`)+(has('medal')?`（勝者のメダルでHP+${rv('medal')}）`:'')+rtxt+ptxt+extra,next);
 }
 function lose(){if(!B&&!P)return;B=null;busy=0;showEnd(false)}
-function nextAct(){const h=Math.round((P.maxHp-P.hp)*.8);P.hp+=h;P.act++;P.floor=0;P.path=[];showHelper(h)}
+function nextAct(){const h=Math.round((P.maxHp-P.hp)*.8);P.hp+=h;P.act++;P.floor=0;P.path=[];if(P.act==4)return showMsg('第4層　魔王の城',`${BS[P.last].n}を倒した先に、黒い城がそびえ立っていた…<br><br>HPが${h}回復した`,showMap);showHelper(h)}
 const randCardId=rs=>pickN(Object.keys(CD).filter(k=>rs.includes(CD[k].r)&&!CD[k].fused&&!CD[k].tmp&&!CD[k].rg),1)[0];
 function addRegret(){const id='rg'+Date.now().toString(36)+rnd(0,9999);CD[id]={...CD.regret,left:CD.regret.left,rg:1};P.deck.push(id);return id}
 function multiPick(title,sub,ids,n,done,cancel){let sel=[];const need=Math.min(n,ids.length);
@@ -829,7 +946,7 @@ function showHelper(h){
   if(id=='fMorph'){const idx=deckIdx(),ids=idx.map(i=>P.deck[i]);return multiPick('畑の土壌改良剤',`変化させるカードを${RL.fMorph.v}枚選んでください`,ids,RL.fMorph.v,sel=>{const out=[];sel.map(i=>idx[i]).forEach(di=>{const nid=randCardId('cur');out.push(`「${CD[P.deck[di]].n}」→「${CD[nid].n}」`);P.deck[di]=nid});showMsg('カードが変化した！',out.join('<br>'),showMap)})}
   if(id=='iCurse'){for(let n=0;n<RL.iCurse.v;n++){Math.random()<.5?P.deck.push('ruin'):addRegret()}const got=pickN(NORMAL_R.filter(r=>!P.relics.includes(r)),RL.iCurse.v2);got.forEach(giveRelic);return showMsg('鍵を開けた…',`呪いが${RL.iCurse.v}枚デッキに入った。<br>`+got.map(r=>`「${RL[r].n}」<br><span class="sub">${rd(r)}</span>`).join('<br>'),showMap)}
   showMsg(`「${RL[id].n}」を受け取った`,farm?'「気をつけてな！」':'「またおいで」',showMap)}};
- main.innerHTML=`<h2>第${P.act}層　${ACTS[P.act-1].n}</h2><div class="hero ${farm?'farm':'innbg'}" style="gap:30px">${img('hero',4)}${img(sp,5)}</div>
+ main.innerHTML=`<h2>第${P.act}層　${AC().n}</h2><div class="hero ${farm?'farm':'innbg'}" style="gap:30px">${img('hero',4)}${img(sp,5)}</div>
  <div class="panel"><b style="font-weight:400;color:var(--gold)">${who}</b><br>${line}</div>
  <p class="center">${h?`ひと晩休んでHPが${h}回復した。`:'ひと晩ぐっすり休んだ。'}${P.act==3?`この先にラスボス「${BS[P.last].n}」が待っている…`:''}</p>
  <h2>アーティファクトを1つ選ぶ</h2><div class="cards">${pool.map(r=>`<button class="card" data-a="pick" data-v="${r}"><span class="ic k-srelic">${RL[r].i}</span><span class="tx"><b>${RL[r].n}</b><span>${rd(r)}</span></span></button>`).join('')}</div>`;
@@ -837,14 +954,39 @@ function showHelper(h){
 function enchantCard(id){const A=CD[id],ne=pickN(Object.keys(ENCH),1)[0];const nid='f'+Date.now().toString(36)+(fseq++);
  CD[nid]={n:A.fused?A.n:A.n+'★',c:Math.max(0,A.c-(ne=='cost'?1:0)),t:A.t,r:'f',base:A.base||[id],ench:[...(A.ench||[]),ne],dm:(A.dm||1)*(ne=='dmg'?1.2:1),ex:A.ex,fused:1};return{id:nid,ne}}
 function showMsg(t,b,next){updHud();H={ok:next};main.innerHTML=`<div class="panel center"><h2>${t}</h2><p>${b}</p></div><button class="big" data-a="ok">次へ</button>`}
-function giveRelic(id){P.relics.push(id);ON[id]?.(P,RL[id]);updHud()}
+function givePot(id){if(!P.pots)P.pots=[null,null,null];const i=P.pots.indexOf(null);if(i<0)return false;P.pots[i]=id;updPots();return true}
+function potDrop(k){const ch=k=='boss'?100:k=='elite'?60:30;if(Math.random()*100>=ch)return '';const id=pickN(Object.keys(POT),1)[0];return givePot(id)?`<br><br>「${POT[id].n}」を手に入れた！`:`<br><br>「${POT[id].n}」を見つけたが、スロットがいっぱいで持てなかった`}
+function updPots(){const bar=$('#potbar');if(!P){bar.className='';document.body.classList.remove('potb');$('#potpop').style.display='none';return}
+ if(!P.pots)P.pots=[null,null,null];bar.className='on';document.body.classList.add('potb');
+ bar.innerHTML=P.pots.map((p,i)=>`<button class="pslot${p?'':' em'}" data-pot="${i}" aria-label="${p?POT[p].n:'空きスロット'}">${p?img('pot_'+p,3):''}</button>`).join('')}
+function potOpen(i){const p=P&&P.pots[i],pop=$('#potpop');if(!p){pop.style.display='none';return}
+ const can=!POT[p].auto&&B&&!busy&&!B.picking&&P.hp>0&&B.e.hp>0;
+ pop.innerHTML=`${img('pot_'+p,4)}<div style="color:var(--gold)">${POT[p].n}</div><div class="sub">${POT[p].d}</div><div class="row"><button data-pu="${i}" ${can?'':'disabled'}>使う</button><button data-pd="${i}">捨てる</button><button data-pc="1">閉じる</button></div>${POT[p].auto?'<div class="sub" style="margin-top:6px">HPが0になると自動で使われます</div>':B?'':'<div class="sub" style="margin-top:6px">戦闘中に使えます</div>'}`;pop.style.display='block'}
+async function usePot(i){const p=P.pots[i];if(!p||!B||busy||POT[p].auto)return;$('#potpop').style.display='none';busy=1;P.pots[i]=null;updPots();log(`「${POT[p].n}」を使った！`);const e=B.e;
+ if(p=='fire'){const a=Math.min(e.blk||0,25);e.blk-=a;if(a)fx('e','ブロック-'+a,'blk');hurtE(25-a,null)}
+ if(p=='guard')gainBlk(15);
+ if(p=='poison')addPoi(10);
+ if(p=='heal')healP(P.maxHp*.2);
+ if(p=='blade'||p=='awaken'){const T=p=='blade'?'a':'p';const pool=Object.keys(CD).filter(k=>CD[k].t==T&&'cur'.includes(CD[k].r)&&!CD[k].tmp&&!CD[k].fused&&!CD[k].rg);for(const o of pickN(pool,2)){const id='tmp'+(B.tmpN++)+'_'+Date.now().toString(36);CD[id]=p=='blade'?{...CD[o],c:Math.max(0,CD[o].c-1),tmp:1,orig:o,keepTmp:1}:{...CD[o],tmp:1,orig:o,keepTmp:1,ench:['keep'],d:CD[o].d+'<br><i>保留</i>'};if(B.hand.length<10)B.hand.push(id);else B.disc.push(id);fx('p',`「${CD[o].n}」を手札に`,'buf')}}
+ if(p=='draw3')drawN(3);
+ if(p=='insight'){B.potIns=(B.potIns||0)+3;B.potInsNow=0;fx('p','さきよみ','buf')}
+ if(p=='echo2'){B.echo=(B.echo||0)+1;fx('p','やまびこ準備','buf')}
+ if(p=='iron'){B.potDr=(B.potDr||0)+5;fx('p','被ダメ-5','blk')}
+ if(p=='energy'){B.en+=2;drawN(2);fx('p','エネルギー+2','buf')}
+ if(p=='idea'){const pool=Object.keys(CD).filter(k=>CD[k].t=='s'&&'cur'.includes(CD[k].r)&&!CD[k].tmp&&!CD[k].fused&&!CD[k].rg);for(const o of pickN(pool,2)){const id='tmp'+(B.tmpN++)+'_'+Date.now().toString(36);CD[id]={...CD[o],c:Math.max(0,CD[o].c-1),tmp:1,orig:o,keepTmp:1};if(B.hand.length<10)B.hand.push(id);else B.disc.push(id);fx('p',`「${CD[o].n}」を手札に`,'buf')}}
+ ub();await wait(300);busy=0;if(e.hp<=0){await wait(300);return win()}ub()}
+document.addEventListener('click',ev=>{const s=ev.target.closest('[data-pot]');if(s){potOpen(+s.dataset.pot);return}
+ const u=ev.target.closest('[data-pu]');if(u){usePot(+u.dataset.pu);return}
+ const d=ev.target.closest('[data-pd]');if(d){const i=+d.dataset.pd;toast(`「${POT[P.pots[i]].n}」を捨てた`);P.pots[i]=null;updPots();$('#potpop').style.display='none';return}
+ if(ev.target.closest('[data-pc]'))$('#potpop').style.display='none'});
+function giveRelic(id){P.relics.push(id);if(P.relics.includes('sReroll'))P.rr=Math.min(RL.sReroll.v,(P.rr||0)+1);ON[id]?.(P,RL[id]);updHud()}
 function showRelicPick(t,src,next,cls){
  const pool=pickN(src.filter(r=>!P.relics.includes(r)),3);if(!pool.length)return next();
  H={pick:id=>{giveRelic(id);next()}};
  main.innerHTML=`<h2>${t}</h2><p class="sub">ひとつ選んでください</p><div class="cards">${pool.map(r=>`<button class="card" data-a="pick" data-v="${r}"><span class="ic ${cls}">${RL[r].i}</span><span class="tx"><b>${RL[r].n}</b><span>${rd(r)}</span></span></button>`).join('')}</div>`;
 }
 function showStat(t,next){
- updHud();const add={};ST.forEach(s=>add[s[0]]=0);
+ updHud();document.body.classList.add('nopot');const add={};ST.forEach(s=>add[s[0]]=0);
  const fmt=v=>Math.round(v*10)/10;
  const draw=()=>{const left=P.pts-ST.reduce((a,[k,,,c])=>a+add[k]*c,0);
   main.innerHTML=`<h2>${t}</h2><div class="pts">ポイント 残り ${left}</div><div class="panel">${ST.map(([k,n,v,c,u,cap,note])=>{const now=P[k]+add[k]*v,canAdd=left>=c&&now<cap;
@@ -855,9 +997,9 @@ function showStat(t,next){
  draw();
 }
 function showCardPick(kind,next,title){
- const pool=rollCards(kind);
- H={pick:id=>{P.deck.push(id);toast(CD[id].n+'をデッキに加えた');next()},skip:()=>{if(has('fSkip')){P.skipN=(P.skipN||0)+1;if(P.skipN>=rv('fSkip')){P.skipN=0;return showMsg('がまんのクワ',randRelic(),next)}toast(`がまんのクワ ${P.skipN}/${rv('fSkip')}`)}next()}};
- main.innerHTML=`<h2>${title||'カード報酬'}</h2><p class="sub">デッキに加えるカードを1枚選んでください（長押し不要・説明は下に表示）</p><div class="grid3">${pool.map(id=>cardHTML(id,`data-a="pick" data-v="${id}" role="button" tabindex="0"`)).join('')}</div><div class="gap"></div><button data-a="skip" style="width:100%">いらない</button>`;
+ const pool=rollCards(kind);const rr=has('sReroll')&&P.rr>0;
+ H={reroll:()=>{if(!(P.rr>0))return;P.rr--;toast('リロール！');showCardPick(kind,next,title)},pick:id=>{P.deck.push(id);toast(CD[id].n+'をデッキに加えた');next()},skip:()=>{if(has('fSkip')){P.skipN=(P.skipN||0)+1;if(P.skipN>=rv('fSkip')){P.skipN=0;return showMsg('がまんのクワ',randRelic(),next)}toast(`がまんのクワ ${P.skipN}/${rv('fSkip')}`)}next()}};
+ main.innerHTML=`<h2>${title||'カード報酬'}</h2><p class="sub">デッキに加えるカードを1枚選んでください（長押し不要・説明は下に表示）</p><div class="grid3">${pool.map(id=>cardHTML(id,`data-a="pick" data-v="${id}" role="button" tabindex="0"`)).join('')}</div><div class="gap"></div>${has('sReroll')?`<div class="gap"></div><button data-a="reroll" style="width:100%" ${rr?'':'disabled'}>リロール（残り${P.rr||0}回）</button>`:''}<div class="gap"></div><button data-a="skip" style="width:100%">いらない</button>`;
 }
 function showRemove(next,cancel,paid){
  H={rm:i=>{const id=P.deck[+i];P.deck.splice(+i,1);toast(CD[id].n+'を削除した');next()},back:cancel};
@@ -868,6 +1010,7 @@ function showKing(){
  updHud();const pool=pickN(START_R,3);
  H={pick:id=>{giveRelic(id);
   if(id=='sCard'){let n=RL.sCard.v;const go=()=>n-->0?showCardPick('battle',go):showMap();return go()}
+  if(id=='sPurge'){P.maxHp=Math.max(1,P.maxHp-RL.sPurge.v2);P.hp=Math.min(P.hp,P.maxHp);const idx=P.deck.map((x,i)=>i),ids=idx.map(i=>P.deck[i]);return multiPick('王家の断捨離令',`削除するカードを${RL.sPurge.v}枚選んでください`,ids,RL.sPurge.v,sel=>{const names=sel.map(i=>CD[ids[i]].n);sel.sort((a,b)=>b-a).forEach(i=>P.deck.splice(i,1));showMsg('断捨離した！',`「${names.join('」「')}」を削除した<br>最大HPが${RL.sPurge.v2}減った`,showMap)})}
   if(id=='sGamble'){const got=pickN(NORMAL_R,RL.sGamble.v);got.forEach(giveRelic);P.maxHp=Math.max(1,P.maxHp-RL.sGamble.v2);P.hp=Math.min(P.hp,P.maxHp);return showMsg('宝箱を開けた！',got.map(r=>`「${RL[r].n}」<br><span class="sub">${rd(r)}</span>`).join('<br>')+`<br><br>代償として最大HPが${RL.sGamble.v2}減った`,showMap)}
   showMsg(`「${RL[id].n}」を受け取った`,'「うむ、よい旅を！」',showMap)}};
  main.innerHTML=`<div class="hero" style="gap:30px">${img('hero',4)}${img('king',5)}</div>
@@ -883,6 +1026,10 @@ const jumpRate=()=>Math.min(95,50+P.eva*2);
 function pitJump(total){if(Math.random()*100<jumpRate()){addGold(50);total+=50;updHud();H={again:()=>pitJump(total),go:()=>evEnd('先に進んだ',`落とし穴で合計${total}G手に入れた。`)};
  main.innerHTML=pathBar()+`<div class="panel center"><h2>ぴょーん！成功！</h2><p>50G拾った（合計${total}G）</p></div><div class="cards"><button class="card" data-a="again"><span class="ic k-event">跳</span><span class="tx"><b>もう一度飛ぶ</b><span>成功率${jumpRate()}%・成功で+50G／失敗でHP12を失って終わり</span></span></button><button class="card" data-a="go"><span class="ic k-event">進</span><span class="tx"><b>先に進む</b><span>ここでやめる</span></span></button></div>`}
  else{hpDown(12);evEnd('落ちた…',`穴に落ちてHPを12失った。${total?`（それまでに${total}G手に入れた）`:''}`)}}
+const CASTLE={t:'魔王の城の廊下',d:'長い廊下の先に、3つの扉が並んでいる。どれかひとつを通らなければ先へは進めない…',o:[
+ {l:'赤い扉',d:'最大HPが20%減る',f:()=>{const d=Math.round(P.maxHp*.2);P.maxHp-=d;P.hp=Math.min(P.hp,P.maxHp);evEnd('赤い扉を抜けた','体から力が抜けていく…<br>最大HPが'+d+'減った')}},
+ {l:'青い扉',d:'合成カードをランダムに1枚失う',ok:()=>P.deck.some(id=>CD[id]&&CD[id].fused),f:()=>{const idx=P.deck.map((x,i)=>i).filter(i=>CD[P.deck[i]].fused);const i=idx[rnd(0,idx.length-1)];const n=CD[P.deck[i]].n;P.deck.splice(i,1);evEnd('青い扉を抜けた',`「${n}」が消えてしまった…`)}},
+ {l:'黄色い扉',d:'所持ポイントとゴールドがすべて0になる',f:()=>{const g=P.gold,p=P.pts;P.gold=0;P.pts=0;evEnd('黄色い扉を抜けた',`${g}Gとポイント${p}を失った…`)}}]};
 const EV=[
  {t:'やさい市場の福引き',sp:'ichigo',d:'「福引き1回100G！大当たりはアーティファクト2個だよ！」',o:[
   {l:'引く（100G）',d:'30%でアーティファクト2個／40%で50G／30%で何もなし',ok:()=>P.gold>=100,f:()=>{P.gold-=100;const x=Math.random();if(x<.3){const got=pickN(NORMAL_R.filter(r=>!P.relics.includes(r)),2);got.forEach(giveRelic);evEnd('大当たり！',got.map(r=>`「${RL[r].n}」<br><span class="sub">${rd(r)}</span>`).join('<br>'))}else if(x<.7){addGold(50);evEnd('当たり','50Gもらった。')}else evEnd('はずれ…','ティッシュをもらった。')}},
@@ -984,7 +1131,7 @@ function showRest(){
  H={rest:()=>{P.hp=Math.min(P.maxHp,P.hp+h);showMsg('ぐっすり休んだ',`HPが回復した（最大${h}）`,showMap)},fuse:()=>showFuse(0,showRest),train:()=>{P.pts+=2;showStat('鍛錬 +2',showMap)}};
  main.innerHTML=pathBar()+`<h2>休憩ステージ</h2><p class="sub">畑のすみの小屋でひと休み。どれか1つを選べます（ポイント ${P.pts}）</p><div class="cards">
  <button class="card" data-a="rest"><span class="ic k-rest">休</span><span class="tx"><b>休む</b><span>HPを${h}回復</span></span></button>
- <button class="card" data-a="fuse" ${P.pts<2||P.deck.length<2||P.hp<=10?'disabled':''}><span class="ic k-elite">合</span><span class="tx"><b>カード合成</b><span>ポイント2とHP10を使って2枚を1枚に合成。ランダムでエンチャントが1つつく${P.pts<2?'（ポイントが足りない）':P.hp<=10?'（HPが足りない）':''}</span></span></button>
+ <button class="card" data-a="fuse" ${P.pts<2||P.deck.length<2||P.maxHp<=10?'disabled':''}><span class="ic k-elite">合</span><span class="tx"><b>カード合成</b><span>ポイント2と最大HP10を使って2枚を1枚に合成。ランダムでエンチャントが1つつく${P.pts<2?'（ポイントが足りない）':P.hp<=10?'（HPが足りない）':''}</span></span></button>
  <button class="card" data-a="train"><span class="ic k-elite">鍛</span><span class="tx"><b>鍛錬</b><span>ステータスポイント+2</span></span></button></div>`;
 }
 let fseq=0;
@@ -1000,12 +1147,12 @@ function showFuse(free=0,back=showRest){
  let sel=[];
  const draw=()=>{const ok=sel.length==2,cost=free?0:ok?fuseCost(P.deck[sel[0]],P.deck[sel[1]]):sel.some(i=>CD[P.deck[i]].fused)?3:2;
   const A=ok&&CD[P.deck[sel[0]]],Bc=ok&&CD[P.deck[sel[1]]];
-  main.innerHTML=pathBar()+`<h2>カード合成</h2><p class="sub">合成する2枚を選んでください（1枚目の名前の前半＋2枚目の名前の後半）。${free?'今回はポイント不要！':`消費：ポイント2（合成済みカードを含むと3）とHP10。所持ポイント ${P.pts}`}</p>
+  main.innerHTML=pathBar()+`<h2>カード合成</h2><p class="sub">合成する2枚を選んでください（1枚目の名前の前半＋2枚目の名前の後半）。${free?'今回はポイント不要！':`消費：ポイント2（合成済みカードを含むと3）と最大HP10。所持ポイント ${P.pts}`}</p>
   ${ok?`<div class="panel">できるカード：<b style="font-weight:400;color:var(--gold)">${fuseName(A.n,Bc.n)}</b>　コスト${Math.ceil((A.c+Bc.c)/2)}（★エンチャントでコスト-1の可能性あり）<br><span class="sub">2枚の効果を両方持ち、ランダムなエンチャントが1つつく。必要ポイント ${cost}</span></div>`:''}
   <div class="deckg">${P.deck.map((id,i)=>cardHTML(id,`data-a="sel" data-v="${i}" role="button" tabindex="0"`,sel.includes(i)?'pick':'')).join('')}</div><div class="gap"></div>
   <button class="big" data-a="ok" ${ok&&P.pts>=cost?'':'disabled'}>${ok&&P.pts<cost?'ポイントが足りない':'合成する'}</button><div class="gap"></div><button data-a="back" style="width:100%">やめる</button>`};
  H={sel:v=>{const i=+v;if(CD[P.deck[i]].t=='c'){toast('呪いカードは合成できない');return}sel=sel.includes(i)?sel.filter(x=>x!=i):sel.length<2?[...sel,i]:[sel[1],i];draw()},back,
-  ok:()=>{const a=P.deck[sel[0]],b=P.deck[sel[1]],cost=free?0:fuseCost(a,b);if(P.pts<cost)return;if(!free){if(P.hp<=10){toast('HPが足りない');return}P.hp-=10}P.pts-=cost;let hh=0;if(has('sHeal')){hh=Math.min(rv('sHeal'),P.maxHp-P.hp);P.hp+=hh}
+  ok:()=>{const a=P.deck[sel[0]],b=P.deck[sel[1]],cost=free?0:fuseCost(a,b);if(P.pts<cost)return;if(!free){if(P.maxHp<=10){toast('最大HPが足りない');return}P.maxHp-=10;P.hp=Math.min(P.hp,P.maxHp)}P.pts-=cost;let hh=0;if(has('sHeal')){hh=Math.min(rv('sHeal'),P.maxHp-P.hp);P.hp+=hh}
    const r=makeFused(a,b);[...sel].sort((x,y)=>y-x).forEach(i=>P.deck.splice(i,1));P.deck.push(r.id);updHud();
    H={ok:showMap};main.innerHTML=pathBar()+`<h2>合成成功！</h2><div class="grid3"><span></span>${cardHTML(r.id)}<span></span></div><div class="panel center">エンチャント「${ENCH[r.ne]}」がついた！<br>${hh?`王家の薬草袋でHPが${hh}回復した<br>`:''}<span class="sub">長押し不要：効果はカードに書いてあります</span></div><button class="big" data-a="ok">次へ</button>`}};
  draw();
@@ -1015,14 +1162,17 @@ const CPR={c:[45,55],u:[70,82],r:[115,135]};
 function showShop(fresh){
  updHud();
  if(fresh){const byR=r=>Object.keys(CD).filter(k=>CD[k].r==r);const cs=[...pickN(byR('c'),3),...pickN(byR('u'),1),...pickN(byR('r'),1)];
-  shop={cards:cs.map(id=>({id,p:rnd(...CPR[CD[id].r]),sold:0})),relics:pickN(NORMAL_R.filter(r=>!P.relics.includes(r)),2).map(r=>({id:r,p:rnd(200,300),sold:0})),juice:0,seed:0,rm:0}}
+  shop={cards:cs.map(id=>({id,p:rnd(...CPR[CD[id].r]),sold:0})),relics:pickN(NORMAL_R.filter(r=>!P.relics.includes(r)),2).map(r=>({id:r,p:rnd(200,300),sold:0})),juice:0,seed:0,rm:0,pots:pickN(Object.keys(POT),2).map(id=>({id,p:rnd(80,100),sold:0}))}}
+ if(!shop.pots)shop.pots=[];const full=!(P.pots||[]).includes(null);
  const items=[...shop.relics.map((r,i)=>({k:'r'+i,ic:RL[r.id].i,cls:'k-relic',n:RL[r.id].n,d:rd(r.id),p:price(r.p),sold:r.sold})),
   {k:'rm',ic:'捨',cls:'k-shop',n:'カード削除',d:has('chain')?'絆の鎖のせいで削除できない':'デッキからカードを1枚取り除く',p:price(P.rm),sold:shop.rm||has('chain')},
   {k:'juice',ic:'汁',cls:'k-rest',n:'トマトジュース',d:'HPを最大HPの20%回復',p:price(70),sold:shop.juice},
-  {k:'seed',ic:'種',cls:'k-elite',n:'ステータスの種',d:'ステータスポイント+1',p:price(50),sold:shop.seed}];
+  {k:'seed',ic:'種',cls:'k-elite',n:'ステータスの種',d:'ステータスポイント+1',p:price(50),sold:shop.seed},
+  ...shop.pots.map((q,i)=>({k:'p'+i,ic:img('pot_'+q.id,2),cls:'k-shop',n:POT[q.id].n,d:POT[q.id].d+(full&&!q.sold?'<br>（スロットがいっぱい）':''),p:price(q.p),sold:q.sold||full}))];
  H={buyc:i=>{const it=shop.cards[+i],p=price(it.p);if(it.sold||P.gold<p)return;P.gold-=p;it.sold=1;P.deck.push(it.id);toast(CD[it.id].n+'を買った！');showShop()},
   buy:k=>{const it=items.find(x=>x.k==k);if(!it||it.sold||P.gold<it.p)return;P.gold-=it.p;
-   if(k[0]=='r'&&k!='rm'){const r=shop.relics[+k.slice(1)];r.sold=1;giveRelic(r.id);toast(RL[r.id].n+'を手に入れた！');showShop()}
+   if(k[0]=='p'){const q=shop.pots[+k.slice(1)];if(!givePot(q.id)){P.gold+=it.p;toast('スロットがいっぱい');return}q.sold=1;toast(POT[q.id].n+'を買った！');showShop()}
+   else if(k[0]=='r'&&k!='rm'){const r=shop.relics[+k.slice(1)];r.sold=1;giveRelic(r.id);toast(RL[r.id].n+'を手に入れた！');showShop()}
    else if(k=='rm'){shop.rm=1;showRemove(()=>{showShop()},()=>{P.gold+=it.p;shop.rm=0;showShop()},1)}
    else if(k=='juice'){shop.juice=1;P.hp=Math.min(P.maxHp,P.hp+Math.round(P.maxHp*.2));showShop()}
    else if(k=='seed'){shop.seed=1;P.pts+=1;showStat('ステータスの種 +1',()=>showShop())}},
@@ -1036,7 +1186,7 @@ function showEnd(clear){
  updHud();H={again:title};
  main.innerHTML=`<div class="hero">${img('hero',5)}${clear?'':`<div style="padding-bottom:6px">${img(B&&B.e?B.e.s:'daikon',3)}</div>`}</div>
  <h1>${clear?'畑に平和が戻った！':'ゲームオーバー'}</h1>
- <p class="center">${clear?`${BS[P.last].n}をたおした！全3層クリア！`:`第${P.act}層 ステージ${P.floor}で力尽きた…`}</p>
+ <p class="center">${clear?`バルマンさんをたおして、全4層クリア！`:`第${P.act}層 ステージ${P.floor}で力尽きた…`}</p>
  <div class="panel"><div class="mini"><span>攻撃 +${P.atk}</span><span>防御 +${P.def}</span><span>回避 ${P.eva}%</span><span>会心 ${P.crit}%</span><span>会心ダメ ${100+P.cd}%</span><span>抵抗 ${P.res}%</span><span>最大HP ${P.maxHp}</span><span>デッキ ${P.deck.length}枚</span></div><div class="gap"></div>
  <div class="sub">レリック：${P.relics.map(r=>RL[r].n).join(' / ')||'なし'}</div></div>
  <button class="big" data-a="again">タイトルへ</button>`;
