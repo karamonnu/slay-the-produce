@@ -246,6 +246,7 @@ firstbite:{n:'先手の耳',         c:1, t:'a', r:'u', dmg:1, dynKind:'emax', c
 vfeast:  {n:'弱みのごちそう',    c:1, t:'s', r:'u', fx:'vfeast', ex:1,     d:'敵の弱体の値だけ筋力+1<br>敵の弱体を半分にする<br>廃棄'},
 workshop:{n:'ひらめき工房',      c:3, t:'p', r:'r', pw:'gen', v:1,         d:'毎ターン開始時 ランダムなカードを1枚手札に加える<br>そのカードは戦闘中コスト0'},
 dicepw:  {n:'気まぐれダイス',    c:2, t:'p', r:'r', pw:'endRand', v:1,     d:'ターン終了時 ランダムで発動<br>・受けるダメージ-20%<br>・このターン与えたダメージの30%を追加で与える<br>・自分の状態異常を1つ解除'},
+pknife:  {n:'毒ナイフ',          c:0, t:'a', r:'k', dmg:5, knife:1, ex:1, poi:1, d:'{D}ダメージ<br>毒{P}<br>廃棄'},
 knife:   {n:'ナイフ',            c:0, t:'a', r:'k', dmg:5, knife:1, ex:1,  d:'{D}ダメージ<br>廃棄'},
 kguard:  {n:'ナイフガード',      c:1, t:'s', r:'c', blk:5, knives:1,       d:'ブロック{B}<br>ナイフを1枚手札に加える'},
 kthrow:  {n:'ナイフ投げ',        c:1, t:'a', r:'c', dmg:3, knives:2,       d:'{D}ダメージ<br>ナイフを2枚手札に加える'},
@@ -266,6 +267,11 @@ focus:   {n:'集中の耳',          c:2, t:'s', r:'u', fx:'focus',            d
 critbash:{n:'会心の一撃',        c:2, t:'a', r:'c', dmg:14, critX:3, critBlk:15, d:'{D}ダメージ<br>会心が出たら さらに3倍のダメージを与え ブロック15'},
 patient: {n:'がまんの盾',        c:5, t:'s', r:'c', blk:25, hitDisc:1,     d:'ブロック{B}<br>ダメージを受けるたび この戦闘中コスト-1'},
 narrow:  {n:'ぎりぎり回避',      c:1, t:'s', r:'u', fx:'narrow',           d:'このターン回避率+30%<br>このターン受けるダメージ1.5倍'},
+mslpow:  {n:'強化ミサイル',      c:1, t:'a', r:'c', dmg:8, pstr:1,         d:'筋力+1してから<br>{D}ダメージ'},
+mslinf:  {n:'無限ミサイル',      c:1, t:'a', r:'c', dmg:5, en:1,           d:'エネルギー+{E}<br>{D}ダメージ'},
+eveng:   {n:'偶数ガード',        c:1, t:'s', r:'c', blk:24, cond:'even',   d:'HPが偶数のときだけ使える<br>ブロック{B}'},
+gomug:   {n:'ゴムまりガード',    c:1, t:'s', r:'c', blk:9, keep:1, bounce:1, d:'保留<br>ブロック{B}<br>使うと90%で手札に戻り<br>10%で廃棄される'},
+drawboom:{n:'引き当て花火',      c:2, t:'p', r:'u', pw:'drawDmg', v:3,     d:'自分のターン中にカードを引くたび<br>すべての敵に{PV}ダメージ<br>（ターン開始時のドローは除く）'},
 pebble:  {n:'小石の壁',          c:2, t:'s', r:'c', blk:1, rep:85,         d:'ブロック{B}<br>85%の確率でもう一度使う（続く限り何回でも）'},
 stance:  {n:'構え',              c:2, t:'s', r:'c', fx:'stance', blk:9,    d:'このターン防御+5<br>ブロック{B}'},
 replay:  {n:'リプレイの魔法',    c:2, t:'s', r:'r', fx:'replay',           d:'山札・手札・捨て札のランダムなカード1枚に この戦闘中リプレイ3を与える'},
@@ -298,6 +304,8 @@ sprout:  {n:'再生の芽',           i:'芽', v:3,          d:'毎ターン HP+
 thorn:   {n:'とげとげの殻',       i:'棘', v:4,          d:'攻撃を受けるたび 敵に{v}ダメージ'},
 whis:    {n:'先制の笛',           i:'笛', v:12,         d:'戦闘開始時 敵に{v}ダメージ'},
 mCardG:  {n:'コレクターの財布',   i:'財', v:15,         d:'デッキにカードを追加するたび {v}ゴールドを得る'},
+mMsl5:   {n:'ミサイル火薬',       i:'薬', v:5,          d:'「ミサイル」とつくカードのダメージ+{v}'},
+mGrad:   {n:'卒業証書',           i:'卒',               d:'すべてのみみミサイルとうさガードに廃棄がつく'},
 mWinG:   {n:'戦利品袋',           i:'袋', v:15,         d:'戦闘終了後 {v}ゴールドを得る'},
 mCritD:  {n:'会心の砥石',         i:'砥', v:30,         d:'会心ダメージ+{v}%'},
 mCritH:  {n:'会心の湯たんぽ',     i:'湯', v:2,          d:'会心が出るたび HPを{v}回復'},
@@ -485,7 +493,7 @@ function img(id,sc){if(!cache[id]){const rows=SPR[id],w=Math.max(...rows.map(r=>
 
 const CD=window.CARDS,RL=window.RELICS;
 const TY={a:'アタック',s:'スキル',p:'パワー',c:'呪い・状態異常'};
-const GL={'マンドラゴラの呪い':'マンドラゴラ女帝の呪い。戦闘中ずっと続き、解除できない','さきよみ':'ターン開始時にカードを2枚引き、手札を1枚選んで廃棄する（数字は残りターン）','ドロー枚数低下':'ターン開始時に引く枚数がその値だけ減る（右の数字は残りターン）','何やってんの':'カードを使うたび、ランダムな手札1枚が捨て札に行き、25%の確率でカードを1枚引く（戦闘中ずっと）','がまんの心':'敵のターンに受けたダメージの一定%を次のターン開始時にブロックとして得る','ミサイル工場':'「ミサイル」とつくカードのコスト-1・ダメージ+3（重ねると増える）','毒のめぐり':'ターン終了時に敵の毒がもう一度発動する','一時筋力':'このターンだけの筋力。ターン終了時に消える','弱体':'受けるダメージ+50%','ふにゃ':'与えるダメージ-25%','めまい':'攻撃の命中率ダウン（自分がかかると-40%、敵にかけると-20%）','阻害':'回復量-50%','赤ちゃん':'ポイントで上げた攻撃・防御が0になる','束縛':'1ターンにカードを3枚までしか使えない','破滅':'ターン終了時、使ったカード1枚が廃棄され、山札に「破滅の刻印」が混ざる','毒':'ターン開始時に毒の数だけダメージ、その後1減る','ブロック':'次の自分のターンまでダメージを防ぐ','筋力':'アタックのダメージがその分増える','廃棄':'使うとこの戦闘中はもう出てこない','パワー':'使うと戦闘が終わるまで効果が続く','エネルギー':'カードを使うためのコスト。毎ターン4に戻る','状態異常抵抗':'敵の状態異常を確率で防ぐ','アーマー':'ターン終了時にアーマーの値だけブロックを得て、その後1減る','アーティファクト':'敵からの妨害（状態異常・状態異常カード）を1回防ぐごとに1減る','出血':'敵が混ぜてくる使えないカード','保留':'ターン終了時に捨てられず手札に残る','筋力低下':'筋力がその値だけ下がる（ターンで減らない）','防御低下':'防御がその値だけ下がる（ターンで減らない）','眠り':'眠りの間は行動できない。ターン終了時と攻撃を受けたときに1減る','活力':'次に使うアタックの全ヒットに追加ダメージ','再生':'ターン終了時にその値だけHP回復し、1減る','スタン':'次の自分のターンはカードを使えない'};
+const GL={'マンドラゴラの呪い':'マンドラゴラ女帝の呪い。戦闘中ずっと続き、解除できない','さきよみ':'ターン開始時にカードを2枚引き、手札を1枚選んで廃棄する（数字は残りターン）','ドロー枚数低下':'ターン開始時に引く枚数がその値だけ減る（右の数字は残りターン）','何やってんの':'カードを使うたび、ランダムな手札1枚が捨て札に行き、25%の確率でカードを1枚引く（戦闘中ずっと）','がまんの心':'敵のターンに受けたダメージの一定%を次のターン開始時にブロックとして得る','ミサイル工場':'「ミサイル」とつくカードのコスト-1・ダメージ+3（重ねると増える）','毒のめぐり':'ターン終了時に敵の毒がもう一度発動する','一時筋力':'このターンだけの筋力。ターン終了時に消える','弱体':'受けるダメージ+50%','ふにゃ':'与えるダメージ-25%','めまい':'攻撃の命中率-20%','阻害':'回復量-50%','赤ちゃん':'ポイントで上げた攻撃・防御が0になる','束縛':'1ターンにカードを3枚までしか使えない','破滅':'ターン終了時、使ったカード1枚が廃棄され、山札に「破滅の刻印」が混ざる','毒':'ターン開始時に毒の数だけダメージ、その後1減る','ブロック':'次の自分のターンまでダメージを防ぐ','筋力':'アタックのダメージがその分増える','廃棄':'使うとこの戦闘中はもう出てこない','パワー':'使うと戦闘が終わるまで効果が続く','エネルギー':'カードを使うためのコスト。毎ターン4に戻る','状態異常抵抗':'敵の状態異常を確率で防ぐ','アーマー':'ターン終了時にアーマーの値だけブロックを得て、その後1減る','アーティファクト':'敵からの妨害（状態異常・状態異常カード）を1回防ぐごとに1減る','出血':'敵が混ぜてくる使えないカード','保留':'ターン終了時に捨てられず手札に残る','筋力低下':'筋力がその値だけ下がる（ターンで減らない）','防御低下':'防御がその値だけ下がる（ターンで減らない）','眠り':'眠りの間は行動できない。ターン終了時と攻撃を受けたときに1減る','活力':'次に使うアタックの全ヒットに追加ダメージ','再生':'ターン終了時にその値だけHP回復し、1減る','スタン':'次の自分のターンはカードを使えない'};
 const EN2={care:{n:'慎重',d:'保留（ターン終了時に手札に残る）'},charm:{n:'護符',d:'使うとブロックを4得る'},sharp:{n:'鋭さ',d:'このカードのダメージ+4'},mom:{n:'モメンタム',d:'使うたびに このカードのダメージ+5（戦闘中）'},light:{n:'軽減',d:'コスト-1'}};
 const ENCH={cost:'コスト-1',draw:'使用時1枚引く',dmg:'ダメージ1.2倍',keep:'保留',dr:'使うたび戦闘中の被ダメ-1'};
 
@@ -566,7 +574,7 @@ const has=id=>P&&P.relics.includes(id);
 const rv=(id,k='v')=>has(id)?(RL[id][k]||0):0;
 const rd=id=>RL[id].d.replace(/\{v\}/g,RL[id].v).replace(/\{v2\}/g,RL[id].v2);
 const ON={bRich:(p)=>{p.gold+=500;p.pts+=5;p.maxHp+=20;p.hp+=20},mBelt:(p,r)=>{if(!p.pots)p.pots=[null,null,null];for(let k=0;k<r.v;k++)p.pots.push(null);updPots()},turn:(p,r)=>{p.maxHp+=r.v;p.hp+=r.v},sStat:(p,r)=>{p.atk+=r.v;p.def+=r.v2},charm:(p,r)=>{const v=Math.round(p.maxHp*r.v/100);p.maxHp+=v;p.hp+=v;p.eva+=r.v2}};
-const maxEn=()=>4+(hasRune('rHaou')?1:0)-(P&&P.enDown||0)+rv('fTrade')+rv('crown')+rv('chain')-(B&&B.enM||0)+(B&&B.kind=='elite'?rv('sFlag'):0);
+const maxEn=()=>4+(hasRune('rHaou')?1:0)-(hasRune('rCrit')?1:0)-(P&&P.enPerm||0)+rv('fTrade')+rv('crown')+rv('chain')-(B&&B.enM||0)+(B&&B.kind=='elite'?rv('sFlag'):0);
 const atkStat=()=>P?(B&&B.baby?0:P.atk)+rv('rear'):0;
 const defStat=()=>P?(B&&B.baby?0:P.def)+rv('icar')+(B&&B.defB||0)+(B&&B.defT||0)-(B&&B.defM||0)-(B&&B.pen||0):0;
 const resRate=()=>Math.min(.85,(P.res+rv('herb')+(B&&B.pw.res||0))/100);
@@ -592,7 +600,7 @@ function showDex(tab){
  modal.className='on';modal.scrollTop=0}
 
 function hitsOf(c){if(c.cx)return B?(B.xN||0):1;let h=c.hits||1;if(h>=2)h+=rv('glove');return h}
-const mslB=c=>B&&B.pw&&B.pw.missile&&c.n&&c.n.includes('ミサイル')?3*B.pw.missile:0;
+const mslB=c=>B&&B.pw&&c.n&&c.n.includes('ミサイル')?3*(B.pw.missile||0)+(has('mMsl5')?rv('mMsl5'):0):0;
 const enB=c=>{if(!B)return (c.en2=='sharp'?4:0)+(c.en2&&has('mEnchD')?10:0);const o=B.curObj||c;return (o.en2=='sharp'?4:0)+(o.en2&&has('mEnchD')?10:0)+(o.en2=='mom'&&B.momB?B.momB.get(o)||0:0)};
 const dynD=c=>mslB(c)+dynD0(c)+(c.knife&&B&&B.pw?B.pw.knife||0:0)+(c.dmg||c.dynKind?enB(c):0);
 const dynD0=c=>c.dynKind=='col'?c.dmg+(P?Math.floor(P.deck.filter(id=>CD[id]&&CD[id].r!='s').length/3)*6:0):c.dynKind=='emax'?(B&&B.e?Math.floor(B.e.maxHp*.15):0):c.dynKind=='vul'?c.dmg+(B&&B.e?(B.e.vul||0)*c.vper:0):c.dynKind=='msl'?c.dmg+(P?P.deck.filter(id=>CD[id]&&CD[id].n.includes('ミサイル')).length*c.mper:0):c.dynKind=='hp'?(P?Math.floor(Math.floor(P.maxHp*c.hpPct/100)*(P.maxHp>=c.hpDbl?(c.hpMul||2):1)):0):c.dynKind=='blk'?(B?B.blk:0):c.dyn&&B?c.dmg+(c.per||0)*B.exh.length:c.dmg;
@@ -640,12 +648,13 @@ const RUNES={
  rChaos:{n:'混沌の陣',c1:'#c890ff',c2:'#3e2060',sh:7,d:'初期デッキの代わりに、ランダムなカード30枚から15枚を選んでデッキにする。ただしこのラン中、自分と敵のHPが見えなくなる'},
  rHaou:{n:'覇王の陣',c1:'#ff7040',c2:'#6a1808',sh:9,d:'最大エネルギー+1・ターン開始時のドロー+2。ただし敵の与えるダメージと敵の最大HPが1.3倍'},
  rLuck:{n:'幸運の陣',c1:'#7ff0d0',c2:'#0e5048',sh:10,d:'カード報酬のアンコモンとレアの出現率2倍（そのぶんコモンが減る）、カード報酬ごとに1回リロールできる。ただし敵の2回行動率が2倍'},
+ rFang:{n:'毒牙の陣',c1:'#a8ff60',c2:'#28500c',sh:11,d:'毎ターン、毒1を与える毒ナイフ（0コスト・5ダメージ・廃棄）を手札に加える。ただしターン開始時のドロー-1'},
  rBlood:{n:'血盟の陣',c1:'#ff4070',c2:'#4a0818',sh:12,d:'与えたダメージの30%だけHPを回復する。ただしブロックを得られなくなる'}};
 function runeSVG(id,sz=40,lock){const r=RUNES[id],c1=lock?'#6a6478':r.c1,c2=lock?'#2a2636':r.c2,n=lock?5:r.sh;let pts=[];for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;pts.push([50+34*Math.cos(a),50+34*Math.sin(a)])}
  const step=n%2?2:(n==4?1:3);let star='';for(let i=0;i<n;i++){const a=pts[i],b=pts[(i+step)%n];star+=`M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}`}
  const ticks=Array.from({length:24},(_,i)=>{const a=i*Math.PI/12;return `M${(50+42*Math.cos(a)).toFixed(1)} ${(50+42*Math.sin(a)).toFixed(1)}L${(50+46*Math.cos(a)).toFixed(1)} ${(50+46*Math.sin(a)).toFixed(1)}`}).join('');
  return `<svg viewBox="0 0 100 100" width="${sz}" height="${sz}" style="display:block"><circle cx="50" cy="50" r="48" fill="${c2}" opacity=".55"/><circle cx="50" cy="50" r="46" fill="none" stroke="${c1}" stroke-width="2.5"/><circle cx="50" cy="50" r="38" fill="none" stroke="${c1}" stroke-width="1.5" stroke-dasharray="4 3"/><path d="${ticks}" stroke="${c1}" stroke-width="1.5"/><path d="${star}" fill="none" stroke="${c1}" stroke-width="2.5" stroke-linejoin="round"/>${pts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.5" fill="${c1}"/>`).join('')}<circle cx="50" cy="50" r="${lock?0:9}" fill="${c1}" opacity=".85"/>${lock?'<text x="50" y="60" text-anchor="middle" font-size="30" fill="#aaa">?</text>':''}</svg>`}
-const RCODE={'lngaqt':'rPot','11359zd':'rGold','jv9bix':'rWind','z2ojn3':'rTrain','1839p8d':'rCrit','ru7k2z':'rChaos','c3kaej':'rHaou','mevl79':'rLuck','1d2bjmd':'rBlood'};
+const RCODE={'lngaqt':'rPot','11359zd':'rGold','jv9bix':'rWind','z2ojn3':'rTrain','1839p8d':'rCrit','ru7k2z':'rChaos','c3kaej':'rHaou','mevl79':'rLuck','1d2bjmd':'rBlood','1e9hnrl':'rFang'};
 function rh(s){let h=0x811c9dc5;for(let r=0;r<5000;r++){const t=r+':'+s+':stp';for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0}}return h.toString(36)}
 function showCode(){let v='';const draw=(msg)=>{H={k:d=>{if(v.length<6){v+=d;draw()}},del:()=>{v=v.slice(0,-1);draw()},ok:()=>{if(v.length<6)return;const k=RCODE[rh(v)];v='';if(!k)return draw('<span style="color:#ff8090">コードが違います</span>');const R=getRec();R.runes=R.runes||[];if(R.runes.includes(k))return draw(`「${RUNES[k].n}」はもう解放されています`);R.runes.push(k);store.set(RK,R);showMsg('ルーン解放！',`<div style="display:flex;justify-content:center">${runeSVG(k,72)}</div>「${RUNES[k].n}」<br><span class="sub">${RUNES[k].d}</span>`,title)},back:title};
   main.innerHTML=`<h2>コード入力</h2><p class="center sub">6桁のコードを入れると、対応するルーンが解放されます</p>
@@ -663,7 +672,7 @@ function applyRunes(sel){P.runes=sel.slice();
  if(hasRune('rPot'))P.pots=P.pots.slice(0,Math.max(1,P.pots.length-1));
  if(hasRune('rWind'))P.eva+=10;
  if(hasRune('rTrain'))P.deck.push('punch','punch','guard','guard');
- if(hasRune('rCrit')){P.crit+=25;P.cd=(P.cd||0)+25;P.enDown=(P.enDown||0)+1}
+ if(hasRune('rCrit')){P.crit+=25;P.cd=(P.cd||0)+25}
  updHud()}
 function chaosDeck(next){const pool=pickN(Object.keys(CD).filter(k=>['c','u','r'].includes(CD[k].r)&&!CD[k].tmp&&!CD[k].ecp&&!CD[k].fused),30);
  multiPick('混沌の陣','初期デッキの代わりに、デッキに入れるカードを15枚選んでください',pool,15,sel=>{P.deck=sel.map(i=>pool[i]);if(hasRune('rTrain'))P.deck.push('punch','punch','guard','guard');next()})}
@@ -756,7 +765,7 @@ function startBattle(kind,opt={}){
  startTurn();
 }
 function log(t){const l=$('#elog');if(l)l.textContent=t}
-function drawN(n){if(B.noDraw)return;for(let i=0;i<n;i++){if(B.hand.length>=10)break;if(!B.draw.length){if(!B.disc.length)break;B.draw=shuffle(B.disc);B.disc=[]}B.hand.push(B.draw.pop());if(B.drawPoi&&B.e){for(const t of foes())withE(t,()=>addPoi(B.drawPoi))}}}
+function drawN(n){if(B.noDraw)return;for(let i=0;i<n;i++){if(B.hand.length>=10)break;if(!B.draw.length){if(!B.disc.length)break;B.draw=shuffle(B.disc);B.disc=[]}B.hand.push(B.draw.pop());if(B.pw&&B.pw.drawDmg&&!B.sDraw&&!B.inE&&!B.endPh&&B.e){for(const t of foes())if(t.hp>0)withE(t,()=>hurtE(B.pw.drawDmg,'花火 ','dmg'))}if(B.drawPoi&&B.e){for(const t of foes())withE(t,()=>addPoi(B.drawPoi))}}}
 function gainBlk(n){if(hasRune('rBlood'))return;n=Math.round(n*(B&&B.cz&&B.cz.blk?1-B.cz.blk:1));if(n<=0)return;B.blk+=n;fx('p','盾+'+n,'blk')}
 function eDeb(k,n,label){const e=B.e;if(e.art>0){e.art--;fx('e','アーティファクト','blk');return false}e[k]+=n;fx('e',label,'deb');if(has('prank'))healP(rv('prank'));return true}
 function poiFeed(d){const k=B&&B.pw&&B.pw.poiFeed||0;if(!k||!(d>0))return;const h=Math.floor(d*.1)*k,b=Math.floor(d*.3)*k;if(h>0)healP(h);if(b>0)gainBlk(b)}
@@ -790,7 +799,7 @@ function startTurn(){
  if(B.pw.metal)gainBlk(B.pw.metal);
  if(B.pw.pfield){for(const t of foes())withE(t,()=>addPoi(B.pw.pfield))}
  if(has('sprout'))healP(rv('sprout'));
- drawN(-(B.drwT>0?B.drw:0)-(B.cz&&B.cz.draw||0)+5+rv('moon')+(B.kind=='elite'?rv('sFlag'):0)+(B.pw.harvest||0)+(B.turn==1?rv('clover'):0)+(B.extra||0)+(hasRune('rHaou')?2:0));B.extra=0;
+ B.inE=0;B.sDraw=1;drawN(-(B.drwT>0?B.drw:0)-(hasRune('rFang')?1:0)-(B.cz&&B.cz.draw||0)+5+rv('moon')+(B.kind=='elite'?rv('sFlag'):0)+(B.pw.harvest||0)+(B.turn==1?rv('clover'):0)+(B.extra||0)+(hasRune('rHaou')?2:0));B.sDraw=0;B.extra=0;if(hasRune('rFang')){toHand('pknife');onGen()}
  {const pe=allE().find(x=>x.pendExh&&x.hp>0);if(pe){pe.pendExh=0;if(B.hand.length){const j=rnd(0,B.hand.length-1),id=B.hand.splice(j,1)[0],cs=CD[id].c||0;exh(realId(id));pe.str+=cs;log(`${pe.n}が「${CD[id].n}」を根こそぎ奪った！筋力+${cs}`);fx('e','筋力+'+cs,'buf')}}}
  if(B.e.czTurns&&[1,4,7].includes(B.turn)){B.czWait=1;B.czT=B.turn;setTimeout(()=>{if(B&&B.czWait)czPick(B.czT)},350)}
  if(B.pw.gen){const pool=Object.keys(CD).filter(k=>'cur'.includes(CD[k].r)&&!CD[k].tmp&&!CD[k].ecp&&!CD[k].fused&&!CD[k].rg&&!CD[k].ecp);for(let k=0;k<B.pw.gen;k++){const o=pickN(pool,1)[0];const id='tmp'+(B.tmpN++)+'_'+Date.now().toString(36);CD[id]={...CD[o],c:0,tmp:1,orig:o,keepTmp:1};toHand(id);onGen();fx('p',`「${CD[o].n}」を生成`,'buf')}}
@@ -846,7 +855,7 @@ function hurtE(n,label,cls,atk){const e=B.e;if(n<=0)return 0;
  if(e.stunAt&&!e.stunned&&e.hp>0&&e.hp<=Math.round(e.maxHp*e.stunAt/124)){e.stunned=1;e.stunNext=1;log(`${e.n}はよろめいた！次の行動はスタン`)}
  return n}
 function dealE(base,pierce,mult){const e=B.e;
- if(B.dz&&Math.random()<.4){fx('e','MISS','miss');return 0}
+ if(B.dz&&Math.random()<.2){fx('e','MISS','miss');return 0}
  let raw=calcP(base+(B.vigor||0))*mult;if(e.vulnDeb&&(e.vul||e.weak||e.dz||e.x||e.poi))raw*=1.5;const crit=Math.random()<critRate();B.lastCrit=crit;if(crit){raw*=1+(P.cd+rv('mCritD')+(B.cdT||0))/100;if(B.critX)raw*=B.critX;if(has('mCritH'))healP(rv('mCritH'))}if(e.poi&&B.pw.poiAmp)raw*=1+e.poi*B.pw.poiAmp/100;if(B.perf)raw*=1.5;if(B.first&&has('pin'))raw*=rv('pin');B.first=0;
  let d=Math.round(raw);if(!pierce){const a=Math.min(e.blk,d);e.blk-=a;d-=a}
  if(d>0){d=hurtE(d,crit?'会心 ':'',crit?'crit':'dmg',1);B.dealtT=(B.dealtT||0)+d;if(d>0&&hasRune('rBlood'))healP(Math.floor(d*.3));if(d>(P.maxHit||0))P.maxHit=d}else fx('e','ガード','blk');return d}
@@ -879,6 +888,7 @@ const pickFoe=()=>{const f=foes();return f[rnd(0,f.length-1)]};
 async function onFoe(t,f){const o=B.e;B.e=t;try{return await f()}finally{B.e=o.hp>0||!multi()?o:(B.e.hp>0?B.e:(foes()[0]||o))}}
 async function runCard(c,mult){
  const e=B.e;
+ if(c.pstr){B.str+=c.pstr;fx('p','筋力+'+c.pstr,'buf')}
  if(c.fx=='exhPick'){const i=await pickHand('廃棄するカードをタップ');if(i>=0){const id=B.hand.splice(i,1)[0];exh(id);fx('p','廃棄','deb')}ub()}
  if(c.fx=='exhRand'&&B.hand.length){const id=B.hand.splice(rnd(0,B.hand.length-1),1)[0];exh(id);log(`「${CD[id].n}」を廃棄`);ub()}
  if(c.fx=='topPlay'){if(!B.draw.length&&B.disc.length){B.draw=shuffle(B.disc);B.disc=[]}const tid=B.draw.pop();if(tid){const tc=CD[tid];log(`運だめし：「${tc.n}」！`);if(!tc.np){if(tc.base){for(const b of tc.base){if(e.hp<=0)break;await runCard(CD[b],tc.dm||1)}}else await runCard(tc,1)}exh(realId(tid));ub()}}
@@ -950,7 +960,7 @@ async function play(i){
  if(B.bind&&B.played>=3){toast('束縛：このターンはもうカードを使えない！');return}
  if(B.stunTurn){toast('スタン中：このターンはカードを使えない！');return}
  if(costOf(c)>B.en){toast('エネルギーが足りない！');return}
- {const bs=c.base?c.base.map(b=>CD[b]):[c];if(bs.some(x=>x.cond=='full')&&B.e.hp<B.e.maxHp){toast('HPが満タンの敵にしか使えない！');return}if(bs.some(x=>x.cond=='half')&&P.hp>P.maxHp/2){toast('HPが半分以下のときだけ使える！');return}if(bs.some(x=>x.cond=='hp1')&&P.hp!=1){toast('HPが1のときだけ使える！');return}if(bs.some(x=>x.cond=='vul3')&&(B.e.vul||0)<3){toast('敵の弱体が3以上のときだけ使える！');return}}
+ {const bs=c.base?c.base.map(b=>CD[b]):[c];if(bs.some(x=>x.cond=='full')&&B.e.hp<B.e.maxHp){toast('HPが満タンの敵にしか使えない！');return}if(bs.some(x=>x.cond=='half')&&P.hp>P.maxHp/2){toast('HPが半分以下のときだけ使える！');return}if(bs.some(x=>x.cond=='hp1')&&P.hp!=1){toast('HPが1のときだけ使える！');return}if(bs.some(x=>x.cond=='even')&&P.hp%2!=0){toast('HPが偶数のときだけ使える！');return}if(bs.some(x=>x.cond=='vul3')&&(B.e.vul||0)<3){toast('敵の弱体が3以上のときだけ使える！');return}}
  if(B.czWait){czPick(B.czT);return}
  if(B.cz&&B.cz.cap&&B.played>=B.cz.cap){toast(`このターンはもうカードを使えない（${B.cz.cap}枚まで）`);return}
  if(c.base&&B.boss&&B.boss.fuseOnce&&B.boss.hp>0&&(B.fuseN||0)>=1){toast('バルマンさん：合成カードは1ターンに1回まで！');return}
@@ -977,7 +987,7 @@ async function play(i){
  if(P.hp<=0){ub();await wait(500);return lose()}
  if(c.c==0&&has('bell'))drawN(rv('bell'));
  const rid=realId(id);
- if(c.t!='p'){if(c.ex){B.selfEx=1;exh(rid);B.selfEx=0}else B.disc.push(rid)}
+ if(c.t!='p'){if(c.bounce&&Math.random()<.9){toHand(rid);fx('p','手札に戻った','buf')}else if(c.ex||c.bounce||(has('mGrad')&&['punch','guard'].includes(CD[rid].orig||rid))){B.selfEx=1;exh(rid);B.selfEx=0}else B.disc.push(rid)}
  if(has('iFour')){P.playN=(P.playN||0)+1;if(P.playN%rv('iFour')==0){drawN(rv('iFour','v2'));fx('p','呼び鈴！','buf')}}
  if(e.hp<=0||(B.boss&&B.boss.hp<=0)){ub();await wait(450);return win()}
  busy=0;ub();
@@ -1000,7 +1010,7 @@ async function endTurn(){
  if(B.regen>0){healP(B.regen);B.regen--}
  if(B.stunTurn){B.stunTurn=0;B.stunAfter=1}
  {const nc=B.hand.filter(id=>CD[id].calmHeal).length;if(nc){healP(nc);fx('p','冷静','heal')}}B.endPh=1;
- const kept=B.hand.filter(id=>(CD[id].ench&&CD[id].ench.includes('keep'))||CD[id].en2=='care');B.hand.filter(id=>!kept.includes(id)).forEach(id=>CD[id].eth?exh(realId(id)):B.disc.push(realId(id)));B.hand=kept;B.endPh=0;
+ const kept=B.hand.filter(id=>(CD[id].ench&&CD[id].ench.includes('keep'))||CD[id].en2=='care'||CD[id].keep);B.hand.filter(id=>!kept.includes(id)).forEach(id=>CD[id].eth?exh(realId(id)):B.disc.push(realId(id)));B.hand=kept;B.endPh=0;
  if(B.e.hp<=0){ub();await wait(400);return win()}
  if(B.doom>0){const cand=B.pids.filter(id=>B.disc.includes(id));
   if(cand.length){const id=cand[rnd(0,cand.length-1)];B.disc.splice(B.disc.lastIndexOf(id),1);exh(id);log(`破滅：「${CD[id].n}」が廃棄された`)}
@@ -1025,7 +1035,7 @@ function decP(){if(B.decd)return;B.decd=1;['vul','weak','dz','x','baby','bind','
 const multi=()=>!!(B&&(B.group||B.boss));
 const allE=()=>B.group?B.grp:B.boss?[...B.mins,B.boss]:[B.e];
 function withE(m,f){const o=B.e;B.e=m;try{return f()}finally{B.e=o}}
-async function enemyTurn(){B.decd=0;if(!multi())return enemyTurn1();const tgt=B.e;
+async function enemyTurn(){B.decd=0;B.inE=1;if(!multi())return enemyTurn1();const tgt=B.e;
  for(const a of [...allE()]){if(a.hp<=0||!B)continue;B.e=a;await enemyTurn1();ub();if(P.hp<=0)return;await wait(200)}
  for(const a of [...allE()]){if(a.hp>0&&a.extraAct&&B){const mv=a.extraAct,nx=a.intent;a.extraAct=null;B.e=a;a.intent=[mv];log(`${a.n}がもう一度行動！`);await enemyTurn1(1);a.intent=nx;ub();if(P.hp<=0)return;await wait(200)}}
  if(B.mins)for(const m of B.mins)if(m.hp>0&&m.shieldTop){const t=foes().sort((x,y)=>y.hp-x.hp)[0];if(t){t.blk+=m.shieldTop;log(`${m.n}が${t.n}にブロック+${m.shieldTop}`)}}
@@ -1238,7 +1248,7 @@ const EV_NEW=[
   {l:'2枚刺しゅうしてもらう（150G）',d:'デッキのカード2枚に「慎重」をつける',ok:()=>P.gold>=150&&P.deck.filter(id=>CD[id].t!='c').length>=2,f:()=>encEv(150,2)},
   {l:'何もしない',d:'',f:()=>evEnd('立ち去った','「またおいで」')}]},
  {t:'禁断の祭壇',d:'怪しく光る祭壇。力を捧げれば、すべてのカードに魔力が宿るという…',o:[
-  {l:'力を捧げる',d:'最大エネルギー-2（ずっと）／デッキのすべてのカードにランダムなエンチャント',f:()=>{P.enDown=(P.enDown||0)+2;let n=0;P.deck=P.deck.map(id=>{if(CD[id].t=='c')return id;n++;return enchantCard(id).id});evEnd('魔力が宿った',`${n}枚のカードにエンチャントがついた。<br>最大エネルギーが2減った…`)}},
+  {l:'力を捧げる',d:'最大エネルギー-2（ずっと）／デッキのすべてのカードにランダムなエンチャント',f:()=>{P.enPerm=(P.enPerm||0)+2;let n=0;P.deck=P.deck.map(id=>{if(CD[id].t=='c')return id;n++;return enchantCard(id).id});evEnd('魔力が宿った',`${n}枚のカードにエンチャントがついた。<br>最大エネルギーが2減った…`)}},
   {l:'何もしない',d:'',f:()=>evEnd('立ち去った','祭壇の光は消えた。')}]},
  {t:'ポーション屋台',d:'「いらっしゃい！ポーション安いよ！」',o:[
   {l:'まとめ買い（50G）',d:'ランダムなポーションを2つ得る',ok:()=>P.gold>=50,f:()=>{P.gold-=50;evEnd('ポーションを買った',potGet(2))}},
