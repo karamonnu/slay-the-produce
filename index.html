@@ -709,7 +709,7 @@ const AC=()=>P.act==4?ACT4:ACTS[P.act-1];
 const bossName=()=>{const b=BS[bossOf()];return b.pair?b.n+'＆'+BS[b.pair].n:b.n};
 const bossOf=()=>P.act==1?(P.b1||'hakusai'):P.act==2?(P.b2||'takenoko'):P.act==4?'baruman':P.last;
 const KIND={battle:{n:'敵',i:'戦',d:'野菜・フルーツ怪人とバトル。勝つとゴールド・ポイント2・カード報酬'},elite:{n:'強敵',i:'強',d:'その層だけの強い怪人。勝つとレリック＋ポイント3＋カード報酬'},event:{n:'？',i:'？',d:'何かが起こる。選択肢で対応しよう'},rest:{n:'休憩',i:'休',d:'HP回復・カード合成・鍛錬から1つ'},shop:{n:'商人',i:'商',d:'カード・レリック・回復・カード削除を買える'},boss:{n:'ボス',i:'王',d:'層のボス。1・2層はボスレリック、3層はラスボス'}};
-const ST=[['maxHp','最大HP',5,1,'',999],['atk','攻撃',1,3,'',999],['def','防御',1,3,'',999],['eva','回避率',3,2,'%',50],['crit','会心率',5,2,'%',100,'会心ダメージも+5%'],['res','状態異常抵抗',4,1,'%',75]];
+const ST=[['maxHp','最大HP',6,1,'',999],['atk','攻撃',1,3,'',999],['def','防御',1,3,'',999],['eva','回避率',3,2,'%',50],['crit','会心率',5,2,'%',100,'会心ダメージも+5%'],['res','状態異常抵抗',4,1,'%',75]];
 const PST={vul:'弱体',weak:'ふにゃ',dz:'めまい',x:'阻害',baby:'赤ちゃん',bind:'束縛',doom:'破滅',poi:'毒'};
 const EMAP={v:'vul',w:'weak',z:'dz',x:'x',bb:'baby',bind:'bind',doom:'doom',p:'poi'};
 
@@ -783,6 +783,16 @@ function recordRun(res,killer){if(!P||P.recorded)return;P.recorded=1;const R=get
  R.maxHit=Math.max(R.maxHit,P.maxHit||0);R.maxHp=Math.max(R.maxHp,P.peakHp||P.maxHp);
  R.hist.unshift({d:new Date().toLocaleDateString('ja-JP'),res,act:P.act,fl:P.floor,killer:killer||'',st:starterOf(P),deck:P.deck.length});R.hist=R.hist.slice(0,10);store.set(RK,R);store.del(SK)}
 function recBoss(n){if(!P)return;const R=getRec();R.boss[n]=(R.boss[n]||0)+1;store.set(RK,R)}
+function bkMake(){const o={v:1,t:Date.now(),rk:store.get(RK),sk:store.get(SK)};return 'STP1-'+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
+function bkRead(c){c=(c||'').replace(/\s+/g,'');if(!c.startsWith('STP1-'))return null;try{const o=JSON.parse(decodeURIComponent(escape(atob(c.slice(5)))));return o&&o.v==1?o:null}catch(e){return null}}
+function showBackup(){H={back:title,gen:()=>{const c=bkMake();$('#bkout').value=c;$('#bkout').style.display='block';try{navigator.clipboard.writeText(c).then(()=>toast('コードをコピーしました！メモ帳などに保存してね'),()=>toast('コードを長押しでコピーしてね'))}catch(e){toast('コードを長押しでコピーしてね')}},
+ load:()=>{const o=bkRead($('#bkin').value);if(!o){toast('コードが正しくありません');return}const R=o.rk||{};
+  H.ok=()=>{if(o.rk)store.set(RK,o.rk);else store.del(RK);if(o.sk)store.set(SK,o.sk);else store.del(SK);toast('データを復元しました！');title()};H.no=showBackup;
+  main.innerHTML=`<h2>このデータで上書きする？</h2><div class="panel sub">保存日時：${new Date(o.t).toLocaleString('ja-JP')}<br>挑戦回数 ${R.runs||0}・クリア ${R.clears||0}<br>解放ルーン ${(R.runes||[]).length}個<br>途中のラン：${o.sk?'あり':'なし'}<br><br>今のデータは消えて、このコードの内容に置きかわります。</div><div class="gap"></div><button class="big" data-a="ok">復元する</button><div class="gap"></div><button data-a="no" style="width:100%">やめる</button>`}};
+ main.innerHTML=`<h2>データ復元</h2><div class="panel sub">記録・解放したルーン・途中のランを「復元コード」にできます。コードをメモ帳などに保存しておけば、データが消えても元に戻せます。<br>※ホーム画面のアプリとSafariはデータが別なので、このコードで移すこともできます。</div>
+ <div class="gap"></div><h2>コードを作る</h2><button class="big" data-a="gen">復元コードを作ってコピー</button><textarea id="bkout" readonly style="display:none;width:100%;height:90px;margin-top:8px;font-size:11px;background:#141022;color:#ddd;border:1px solid #4a4360;border-radius:6px;word-break:break-all" onclick="this.select()"></textarea>
+ <div class="gap"></div><h2>コードを入力する</h2><textarea id="bkin" placeholder="STP1-から始まるコードを貼り付け" style="width:100%;height:90px;font-size:11px;background:#141022;color:#ddd;border:1px solid #4a4360;border-radius:6px"></textarea><div class="gap"></div><button data-a="load" style="width:100%">復元する</button>
+ <div class="gap"></div><button data-a="back" style="width:100%">もどる</button>`}
 function showRec(){const R=getRec();H={back:title};const fin=R.runs;
  main.innerHTML=`<h2>記録</h2><div class="panel"><div class="mini"><span>挑戦回数 ${R.runs}</span><span>クリア ${R.clears}</span><span>クリア率 ${fin?Math.round(R.clears/fin*100):0}%</span><span>最速クリア ${R.bestTurns?R.bestTurns+'ターン':'―'}</span><span>1発の最大ダメージ ${R.maxHit}</span><span>最大HPの最高 ${R.maxHp}</span></div></div>
  <div class="gap"></div><h2>ボス撃破回数</h2><div class="panel sub">${Object.keys(R.boss).length?Object.entries(R.boss).map(([n,c])=>`${n}：${c}回`).join('<br>'):'まだありません'}</div>
@@ -844,11 +854,11 @@ function hb(e){if(!e||!hasRune('rHaou')||e.hb)return;e.hb=1;e.maxHp=Math.round(e
 function unlockRune(){const R=getRec();R.runes=R.runes||[];const lk=Object.keys(RUNES).filter(k=>!R.runes.includes(k)&&(isSk()?SAKE_RUNES.includes(k):!SAKE_RUNES.includes(k)));if(!lk.length)return null;const k=lk[rnd(0,lk.length-1)];R.runes.push(k);store.set(RK,R);return k}
 const stOf=()=>ST.map(r=>{const x=r.slice();if(hasRune('rTrain')&&(x[0]=='atk'||x[0]=='def'))x[3]=Math.max(1,x[3]-1);if(hasRune('rWind')&&x[0]=='eva')x[5]=60;return x});
 function title(){
- P=null;updHud();const sv=store.get(SK);const canC=sv&&sv.v===SAVE_VER;H={start:confirmNew,cont:loadRun,rec:showRec,code:showCode,dex:()=>showDex('card')};
+ P=null;updHud();const sv=store.get(SK);const canC=sv&&sv.v===SAVE_VER;H={start:confirmNew,cont:loadRun,rec:showRec,code:showCode,bk:showBackup,dex:()=>showDex('card')};
  main.innerHTML=`<h1>Slay the Produce</h1><p class="center sub">カードで野菜・フルーツ怪人を倒し、魔王の城の奥にいるラスボスを目指せ</p>
  <div class="hero">${img(hs(),hsc(5/3))}<div style="padding-bottom:6px">${img(LASTB[rnd(0,2)],3)}</div></div>
  ${ACTS.map((a,i)=>`<div class="sub">${i+1}層 ${a.n}</div><div class="lineup">${[...a.nm,...a.el].map(s=>img(s,2)).join('')}</div>`).join('')}
- ${canC?`<button class="big" data-a="cont">つづきから（${sv.P.act}層 ステージ${sv.P.floor+1}から）</button><div class="gap"></div>`:''}<button class="big" data-a="start">${canC?'はじめから':'はじめる'}</button><div class="gap"></div><button data-a="rec" style="width:100%">記録</button><div class="gap"></div><button data-a="code" style="width:100%">コード入力</button><div class="gap"></div><button data-a="dex" style="width:100%">図鑑（カード・レリック・状態異常・敵）</button><div class="gap"></div>
+ ${canC?`<button class="big" data-a="cont">つづきから（${sv.P.act}層 ステージ${sv.P.floor+1}から）</button><div class="gap"></div>`:''}<button class="big" data-a="start">${canC?'はじめから':'はじめる'}</button><div class="gap"></div><button data-a="rec" style="width:100%">記録</button><div class="gap"></div><button data-a="code" style="width:100%">コード入力</button><div class="gap"></div><button data-a="bk" style="width:100%">データ復元</button><div class="gap"></div><button data-a="dex" style="width:100%">図鑑（カード・レリック・状態異常・敵）</button><div class="gap"></div>
  <div class="panel sub">毎ターン エネルギー4・カード5枚ドロー。カードを<b style="font-weight:400;color:var(--gold)">上にスワイプ</b>で使用、<b style="font-weight:400;color:var(--gold)">長押し</b>で詳細。状態異常や敵の行動予告はタップで説明が出ます。</div>
  <div class="legend">${Object.values(KIND).map(k=>`<div><b style="font-weight:400;color:var(--gold)">${k.i} ${k.n}</b><br><span class="sub">${k.d}</span></div>`).join('')}</div>`;
 }
@@ -860,7 +870,7 @@ function newGame(){
 
 const SK_DECK=['sk_hit','sk_hit','sk_hit','sk_hit','sk_guard','sk_guard','sk_guard','sk_guard','sk_tipsy','sk_kitten','sk_fullg','sk_bar','sk_catpunch','sk_shot'];
 function showCharSel(){
- H={chr:v=>{if(v=='sake'){P.ch='sake';P.maxHp=85;P.hp=85;P.deck=SK_DECK.slice()}showRunes(showKing)},back:title};
+ H={chr:v=>{if(v=='sake'){P.ch='sake';P.maxHp=80;P.hp=80;P.deck=SK_DECK.slice()}showRunes(showKing)},back:title};
  main.innerHTML=`<h2>キャラクターを選ぶ</h2><div class="cards">
  <button class="card chsel" data-a="chr" data-v="usami"><span class="chimg">${img('hero',1)}</span><span class="tx"><b>うさみみ</b><span>最大HP100。ナイフ・毒・合成など王道のデッキ構築</span></span></button>
  <button class="card chsel" data-a="chr" data-v="sake"><span class="chimg">${img('fairy',1.1)}</span><span class="tx"><b>お酒の妖精</b><span>最大HP85。酔い・猫・弓矢・滅亡で戦う。休憩所ではカードをアップグレードできる</span></span></button></div>
